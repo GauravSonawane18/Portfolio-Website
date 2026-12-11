@@ -6,6 +6,7 @@ import Nav from "./Nav";
 import MobileNav from "./MobileNav";
 import { motion } from "framer-motion";
 import { useMagnetic } from "@/hooks/useMagnetic";
+import { handleSectionNavClick } from "@/lib/scrollToSection";
 
 const Header = () => {
   const magnetic = useMagnetic();
@@ -29,7 +30,11 @@ const Header = () => {
         "
       >
         {/* Logo */}
-        <Link href="/#home" className="flex items-center gap-2">
+        <Link
+          href="/#home"
+          onClick={(e) => handleSectionNavClick(e, "/#home")}
+          className="flex items-center gap-2"
+        >
           <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-xs text-black font-semibold">
             GS
           </div>
@@ -50,7 +55,10 @@ const Header = () => {
             onMouseMove={magnetic.onMouseMove}
             onMouseLeave={magnetic.onMouseLeave}
           >
-            <Link href="/#contact">
+            <Link
+              href="/#contact"
+              onClick={(e) => handleSectionNavClick(e, "/#contact")}
+            >
               <Button size="sm" className="rounded-full">
                 Hire Me
               </Button>

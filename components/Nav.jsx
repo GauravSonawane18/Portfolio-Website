@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { handleSectionNavClick } from "@/lib/scrollToSection";
 
 const links = [
     {
@@ -35,6 +35,7 @@ const Nav = () => {
                     <Link 
                         href={link.path} 
                         key={index} 
+                        onClick={(e) => handleSectionNavClick(e, link.path)}
                         className={`capitalize font-medium hover:text-accent transition-all`
                             }>
                         {link.name}

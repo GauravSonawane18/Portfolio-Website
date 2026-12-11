@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { CiMenuFries } from "react-icons/ci";
-import Image from "next/image"
+import Image from "next/image";
+import { scrollToSectionById } from "@/lib/scrollToSection";
 
 const links = [
   { name: "home", path: "/#home" },
@@ -16,8 +16,25 @@ const links = [
 ];
 
 const MobileNav = () => {
-  // const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  const handleLinkClick = (e, path) => {
+    const hashIndex = path.indexOf("#");
+    const targetId = hashIndex !== -1 ? path.slice(hashIndex + 1) : "home";
+    const isHomePage =
+      typeof window !== "undefined" && window.location.pathname === "/";
+
+    if (isHomePage) {
+      e.preventDefault();
+    }
+
+    setOpen(false);
+
+    if (isHomePage) {
+      // Wait for the Radix Sheet close transition to release body scroll-lock.
+      setTimeout(() => scrollToSectionById(targetId), 200);
+    }
+  };
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -31,7 +48,7 @@ const MobileNav = () => {
       <SheetContent className="flex flex-col justify-between">
         {/* logo */}
         <div className="mt-32 mb-28 flex justify-center text-center text-2xl">
-          <Link href="/" onClick={() => setOpen(false)}>
+          <Link href="/#home" onClick={(e) => handleLinkClick(e, "/#home")}>
             <Image
               src="/assets/gs-logo.png"
               alt="Gaurav Logo"
@@ -51,7 +68,7 @@ const MobileNav = () => {
             <Link
               href={link.path}
               key={index}
-              onClick={() => setOpen(false)} // closes menu after click
+              onClick={(e) => handleLinkClick(e, link.path)}
               className={`text-xl capitalize hover:text-accent transition-all`}
             >
               {link.name}
