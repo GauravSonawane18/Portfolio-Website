@@ -20,8 +20,8 @@ const Header = () => {
       {/* DYNAMIC ISLAND */}
       <div
         className="
-          bg-#1c1c22 backdrop-blur-xl border border-white/10
-          rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.5)]
+          soft3d-glass
+          rounded-full
           flex items-center justify-between
           w-full max-w-[900px] 
           mx-auto
@@ -33,12 +33,12 @@ const Header = () => {
         <Link
           href="/#home"
           onClick={(e) => handleSectionNavClick(e, "/#home")}
-          className="flex items-center gap-2"
+          className="flex items-center gap-2.5 group"
         >
-          <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-xs text-black font-semibold">
+          <div className="soft3d-pill-accent w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold">
             GS
           </div>
-          <span className="sm:inline text-lg font-semibold">
+          <span className="sm:inline text-lg font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.16)]">
             Gaurav<span className="text-accent">.</span>
           </span>
         </Link>

@@ -78,7 +78,7 @@ export default function MobileNav() {
         onClick={() => setOpen((prev) => !prev)}
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
-        className="flex items-center justify-center w-9 h-9 rounded-full text-accent hover:bg-white/5 transition-colors"
+        className="soft3d-tile flex items-center justify-center w-10 h-10 rounded-full text-accent"
       >
         {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
       </button>
@@ -105,7 +105,7 @@ export default function MobileNav() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -10, scale: 0.96 }}
                   transition={{ duration: 0.22, ease: "easeOut" }}
-                  className="fixed top-20 right-4 z-50 w-[232px] xl:hidden bg-[#1c1c22]/90 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_18px_45px_rgba(0,0,0,0.65)] p-2.5"
+                  className="soft3d-glass fixed top-20 right-4 z-50 w-[232px] xl:hidden rounded-2xl p-2.5"
                 >
                   <ul className="flex flex-col gap-1">
                     {links.map((item) => {
@@ -131,7 +131,7 @@ export default function MobileNav() {
                                   stiffness: 380,
                                   damping: 30,
                                 }}
-                                className="absolute inset-0 rounded-xl bg-accent/15 border border-accent/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                                className="absolute inset-0 rounded-xl bg-accent/15 shadow-[0_0_16px_rgba(0,255,153,0.14),inset_0_2px_6px_rgba(255,255,255,0.08)]"
                               />
                             )}
                             <Icon className="relative z-10 w-[18px] h-[18px] shrink-0" />

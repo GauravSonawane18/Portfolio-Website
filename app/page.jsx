@@ -33,7 +33,8 @@ const Home = () => {
           <div className="flex flex-col xl:flex-row items-center justify-between xl:pt-0 xl:pb-8">
             {/* text */}
             <div className="text-center xl:text-left order-2 xl:order-none px-4">
-              <span className="text-sm sm:text-base text-white/60 block mb-2">
+              <span className="soft3d-tile inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm text-accent font-medium mb-4">
+                <span className="w-2 h-2 rounded-full bg-accent shadow-[0_0_8px_#00ff99]" />
                 Software Developer
               </span>
               <motion.h1
@@ -45,7 +46,7 @@ const Home = () => {
                     transition: { staggerChildren: 0.12 },
                   },
                 }}
-                className="text-3xl sm:text-4xl md:text-6xl font-bold mb-4 leading-tight"
+                className="text-3xl sm:text-4xl md:text-6xl font-bold mb-4 leading-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.18)]"
               >
                 <motion.span
                   variants={{
@@ -92,8 +93,8 @@ const Home = () => {
                 </a>
                 <div className="mb-8 xl:mb-0">
                   <Social
-                    containerStyles="flex gap-6"
-                    iconStyles="w-12 h-12 border border-accent rounded-full flex justify-center items-center text-acccent text-base hover:bg-accent hover:text-primary hover:transition-all duration-500"
+                    containerStyles="flex gap-5"
+                    iconStyles="soft3d-tile w-12 h-12 rounded-full flex justify-center items-center text-accent text-base hover:soft3d-pill-accent hover:text-primary"
                   />
                 </div>
               </div>

@@ -5,13 +5,14 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-full text-base font-semibold ring-offset-white transition-colors",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-full text-base font-semibold ring-offset-white transition-all duration-200",
   {
     variants: {
       variant: {
-        default: "bg-accent text-primary hover:bg-accent-hover",
-        primary: "bg-primary text-white",
-        outline: "border border-accent bg-transparent text-accent hover:bg-accent-hover:text-primary",
+        default: "soft3d-pill-accent text-primary",
+        primary: "soft3d-tile text-white",
+        outline:
+          "soft3d-tile text-accent shadow-[0_8px_18px_-6px_rgba(0,0,0,0.14),inset_0_0_14px_rgba(0,255,153,0.12)] hover:text-primary hover:soft3d-pill-accent",
       },
       size: {
         default: "h-[44px] px-6",

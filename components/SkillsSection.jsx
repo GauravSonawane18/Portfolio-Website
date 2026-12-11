@@ -46,7 +46,7 @@ import { motion } from "framer-motion";
 
 const skillCategories = [
   { id: "all", label: "All" },
-  { id: "languages", label: "Languages" },
+  { id: "languages", label: "Programming Languages" },
   { id: "ai", label: "AI & LLMs" },
   { id: "frameworks", label: "Frameworks & Libraries" },
   { id: "databases", label: "Databases" },
@@ -199,7 +199,7 @@ export default function SkillsSection() {
               <Tooltip>
                 <TooltipTrigger
                   onClick={() => handleIconClick(skill.name)}
-                  className={`group w-full bg-[#232329] rounded-xl flex flex-col items-center justify-center text-center cursor-pointer transition-colors duration-300 hover:bg-[#2a2a32] ${
+                  className={`soft3d-tile group w-full rounded-2xl flex flex-col items-center justify-center text-center cursor-pointer ${
                     isCompact
                       ? "h-[90px] px-2 py-1.5 gap-1"
                       : "h-[112px] px-3 gap-2"

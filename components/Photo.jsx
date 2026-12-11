@@ -20,7 +20,7 @@ const Photo = () => {
             opacity: 1,
             transition: { delay: 2.4, duration: 0.4, ease: "easeInOut" },
           }}
-          className="w-[248px] h-[248px] xl:w-[472px] xl:h-[472px] mix-blend-lighten absolute"
+          className="w-[248px] h-[248px] xl:w-[472px] xl:h-[472px] mix-blend-lighten rounded-full overflow-hidden absolute"
         >
           <Image
             src="/assets/image.png"

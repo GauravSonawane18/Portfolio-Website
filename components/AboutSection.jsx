@@ -58,7 +58,6 @@ const education = {
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { motion } from "framer-motion";
 import { sectionWrap } from "@/utilities/container";
 
@@ -78,7 +77,7 @@ export default function AboutSection() {
             defaultValue="about"
             className="flex flex-col xl:flex-row gap-[60px]"
           >
-            <TabsList className="flex flex-col w-full lg:w-1/2 w-max-[380px] mx-auto xl:mx-0 gap-6">
+            <TabsList className="flex flex-col w-full lg:w-1/2 max-w-[380px] mx-auto xl:mx-0 gap-4">
               <TabsTrigger value="about">About</TabsTrigger>
               <TabsTrigger value="experience">Experience</TabsTrigger>
               <TabsTrigger value="education">Education</TabsTrigger>
@@ -92,24 +91,26 @@ export default function AboutSection() {
                 <div className="flex flex-col text-center xl:text-left">
                   <h3 className="text-4xl font-bold py-0">{about.title}</h3>
 
-                  <ScrollArea>
-                    <p className="max-w-[800px] text-white/60 mx-auto xl:mx-0 py-6">
-                      {about.description}
-                    </p>
+                  <div className="overflow-visible">
+                    <div className="soft3d-surface rounded-2xl p-6 my-6 max-w-[800px] mx-auto xl:mx-0">
+                      <p className="text-white/75 leading-relaxed">
+                        {about.description}
+                      </p>
+                    </div>
 
                     <ul className="grid grid-cols-1 lg:grid-cols-3 my-4 gap-6 lg:gap-6">
                       {about.items.map((item, index) => {
                         return (
                           <li
                             key={index}
-                            className="bg-[#232329] h-[100px] py-2 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
+                            className="soft3d-tile h-[104px] py-3 px-8 rounded-2xl flex flex-col justify-center items-center lg:items-start gap-1"
                           >
-                            <span className="text-accent text-sm">
+                            <span className="text-accent text-sm font-medium">
                               {item.fieldName}
                             </span>
-                            <div className="flex items-center gap-4">
+                            <div className="flex items-center gap-3">
                               {/* dot */}
-                              <span className="w-[8px] h-[8px] rounded-full bg-accent"></span>
+                              <span className="w-[8px] h-[8px] rounded-full bg-accent shadow-[0_0_10px_rgba(0,255,153,0.8)]"></span>
                               <h2 className="text-white text-xl max-w-[260px] text-center lg:text-left">
                                 {item.fieldValue}
                               </h2>
@@ -118,7 +119,7 @@ export default function AboutSection() {
                         );
                       })}
                     </ul>
-                  </ScrollArea>
+                  </div>
                 </div>
               </TabsContent>
 
@@ -129,28 +130,28 @@ export default function AboutSection() {
                   <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
                     {experience.description}
                   </p>
-                  <ScrollArea>
+                  <div className="overflow-visible">
                     <ul className="grid grid-cols-1 lg:grid-cols-2 gap-[30px]">
                       {experience.items.map((item, index) => {
                         return (
                           <li
                             key={index}
-                            className="bg-[#232329] h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
+                            className="soft3d-tile h-[184px] py-6 px-8 rounded-2xl flex flex-col justify-center items-center lg:items-start gap-1"
                           >
-                            <span className="text-accent">{item.duration}</span>
+                            <span className="text-accent font-medium">{item.duration}</span>
                             <h3 className="text-xl max-w-[260px] min-h-[60px] text-center lg:text-left">
                               {item.position}
                             </h3>
                             <div className="flex items-center gap-3">
                               {/* dot */}
-                              <span className="w-[6px] h-[6px] rounded-full bg-accent"></span>
-                              <p className="text-white/60">{item.company}</p>
+                              <span className="w-[6px] h-[6px] rounded-full bg-accent shadow-[0_0_8px_rgba(0,255,153,0.8)]"></span>
+                              <p className="text-white/65">{item.company}</p>
                             </div>
                           </li>
                         );
                       })}
                     </ul>
-                  </ScrollArea>
+                  </div>
                 </div>
               </TabsContent>
 
@@ -161,22 +162,22 @@ export default function AboutSection() {
                   <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
                     {education.description}
                   </p>
-                  <ScrollArea>
+                  <div className="overflow-visible">
                     <ul className="grid grid-cols-1 lg:grid-cols-2 gap-[30px]">
                       {education.items.map((item, index) => {
                         return (
                           <li
                             key={index}
-                            className="bg-[#232329] h-[184px] py-6 px-6 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
+                            className="soft3d-tile h-[184px] py-6 px-6 rounded-2xl flex flex-col justify-center items-center lg:items-start gap-1"
                           >
-                            <span className="text-accent">{item.duration}</span>
+                            <span className="text-accent font-medium">{item.duration}</span>
                             <h3 className="text-xl max-w-[260px] min-h-[60px] text-center lg:text-left">
                               {item.degree}
                             </h3>
                             <div className="flex items-center gap-3">
                               {/* dot */}
-                              <span className="w-[6px] h-[6px] rounded-full bg-accent"></span>
-                              <p className="text-white/60">
+                              <span className="w-[6px] h-[6px] rounded-full bg-accent shadow-[0_0_8px_rgba(0,255,153,0.8)]"></span>
+                              <p className="text-white/65">
                                 {item.institution}
                               </p>
                             </div>
@@ -184,7 +185,7 @@ export default function AboutSection() {
                         );
                       })}
                     </ul>
-                  </ScrollArea>
+                  </div>
                 </div>
               </TabsContent>
 
@@ -193,13 +194,13 @@ export default function AboutSection() {
                 <div className="flex flex-col gap-6 text-center xl:text-left">
                   <h3 className="text-4xl font-bold">Interests</h3>
 
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-white/70 max-w-[700px] mx-auto xl:mx-0">
-                    <li>• Exploring emerging technologies in AI & Web Development</li>
-                    <li>• Building side projects to learn new tools</li>
-                    <li>• Solving logical & algorithmic challenges</li>
-                    <li>• Learning system design & scalable architectures</li>
-                    <li>• Swimming – discipline, Stability endurance </li>
-                    <li>• Badminton & Table Tennis – agility and strategic thinking</li>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-white/80 max-w-[760px] mx-auto xl:mx-0">
+                    <li className="soft3d-tile rounded-2xl p-4">• Exploring emerging technologies in AI & Web Development</li>
+                    <li className="soft3d-tile rounded-2xl p-4">• Building side projects to learn new tools</li>
+                    <li className="soft3d-tile rounded-2xl p-4">• Solving logical & algorithmic challenges</li>
+                    <li className="soft3d-tile rounded-2xl p-4">• Learning system design & scalable architectures</li>
+                    <li className="soft3d-tile rounded-2xl p-4">• Swimming – discipline, Stability endurance </li>
+                    <li className="soft3d-tile rounded-2xl p-4">• Badminton & Table Tennis – agility and strategic thinking</li>
                   </ul>
                 </div>
               </TabsContent>

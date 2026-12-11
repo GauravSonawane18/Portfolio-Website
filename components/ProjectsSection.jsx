@@ -121,8 +121,8 @@ export default function ProjectsSection() {
               px-5 py-2 rounded-full text-lg font-medium transition-all
               ${
                 activeIndex === index
-                  ? "bg-accent text-primary shadow-[0_0_25px_rgba(0,255,153,0.6)]"
-                  : "bg-white/5 text-white/60 hover:text-accent"
+                  ? "soft3d-pill-accent font-bold"
+                  : "soft3d-tile text-white/70 hover:text-accent"
               }
             `}
           >
@@ -165,24 +165,26 @@ export default function ProjectsSection() {
               </ul>
 
               {/* CTAs */}
-              <div className="flex gap-6">
+              <div className="flex flex-wrap gap-4 pt-2">
                 <Link
                   href={projects[activeIndex]?.github}
                   target="_blank"
-                  className="flex items-center gap-2 group"
+                  className="soft3d-tile px-4 py-2 rounded-full flex items-center gap-2 text-sm font-medium group"
                 >
-                  <BsGithub className="text-xl group-hover:text-accent transition" />
-                  <span className="group-hover:text-accent">Source Code</span>
+                  <BsGithub className="text-lg group-hover:text-accent transition" />
+                  <span className="group-hover:text-accent transition">
+                    Source Code
+                  </span>
                 </Link>
 
-                {projects[activeIndex]?.live && (
+                {projects[activeIndex]?.live?.trim() && (
                   <Link
                     href={projects[activeIndex]?.live}
                     target="_blank"
-                    className="flex items-center gap-2 group"
+                    className="soft3d-pill-accent px-4 py-2 rounded-full flex items-center gap-2 text-sm font-semibold"
                   >
-                    <BsArrowUpRight className="text-xl group-hover:text-accent transition" />
-                    <span className="group-hover:text-accent">Live Demo</span>
+                    <BsArrowUpRight className="text-lg" />
+                    <span>Live Demo</span>
                   </Link>
                 )}
               </div>
@@ -207,7 +209,7 @@ export default function ProjectsSection() {
                 src={projects[activeIndex]?.image}
                 fill
                 className="object-cover"
-                alt=""
+                alt={projects[activeIndex]?.title || "Project preview"}
               />
             </motion.div>
           </AnimatePresence>

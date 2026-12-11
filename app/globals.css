@@ -12,6 +12,12 @@
   }
   body {
     @apply font-primary bg-primary text-white leading-loose;
+    background-color: #18181f;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(0, 255, 153, 0.08), transparent 38%),
+      radial-gradient(circle at 85% 32%, rgba(92, 130, 255, 0.05), transparent 42%),
+      radial-gradient(circle at 50% 85%, rgba(0, 255, 153, 0.05), transparent 45%);
+    background-attachment: fixed;
     overflow-x: hidden;
   }
   section {
@@ -43,11 +49,10 @@
   }
 
   #projects {
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      rgba(0,255,153,0.05),
-      transparent
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 255, 153, 0.055),
+      transparent 70%
     );
     overflow: hidden;
   }
@@ -57,6 +62,105 @@
     -webkit-text-stroke: 2px #eefcfc; /* Tailwind's gray-800 */
     /* Optional for better browser compatibility */
     text-stroke: 2px #eefcfc;
+  }
+}
+
+@layer components {
+  /* 3D Soft Realism Material System (Airy, Light Shadows, Borderless) */
+  .soft3d-surface {
+    background: linear-gradient(145deg, rgba(48, 48, 62, 0.45), rgba(32, 32, 44, 0.36));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: none;
+    box-shadow:
+      0 10px 24px -10px rgba(0, 0, 0, 0.14),
+      0 4px 10px -4px rgba(0, 0, 0, 0.08),
+      inset 0 3px 14px rgba(255, 255, 255, 0.06),
+      inset 0 -4px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  .soft3d-tile {
+    background: linear-gradient(145deg, rgba(50, 50, 64, 0.46), rgba(34, 34, 46, 0.38));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: none;
+    box-shadow:
+      0 8px 18px -6px rgba(0, 0, 0, 0.14),
+      0 2px 6px -2px rgba(0, 0, 0, 0.08),
+      inset 0 2px 12px rgba(255, 255, 255, 0.065),
+      inset 0 -3px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  .soft3d-tile:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(145deg, rgba(58, 58, 74, 0.58), rgba(38, 38, 52, 0.50));
+    box-shadow:
+      0 10px 22px -6px rgba(0, 0, 0, 0.18),
+      0 0 18px -4px rgba(0, 255, 153, 0.14),
+      inset 0 3px 14px rgba(255, 255, 255, 0.09),
+      inset 0 -3px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .soft3d-tile:active {
+    transform: translateY(1px);
+    box-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.12),
+      inset 0 3px 8px rgba(0, 0, 0, 0.18),
+      inset 0 -2px 5px rgba(255, 255, 255, 0.03);
+  }
+
+  .soft3d-inset {
+    background: linear-gradient(145deg, rgba(24, 24, 34, 0.36), rgba(34, 34, 46, 0.30));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: none;
+    box-shadow:
+      inset 0 3px 8px rgba(0, 0, 0, 0.18),
+      inset 0 -2px 6px rgba(255, 255, 255, 0.035);
+  }
+
+  .soft3d-pill-accent {
+    background: linear-gradient(145deg, rgba(59, 255, 178, 0.88), rgba(0, 214, 129, 0.82));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: none;
+    color: #16161d;
+    box-shadow:
+      0 8px 18px -6px rgba(0, 255, 153, 0.20),
+      0 3px 8px -3px rgba(0, 0, 0, 0.12),
+      inset 0 3px 8px rgba(255, 255, 255, 0.32),
+      inset 0 -3px 8px rgba(0, 96, 56, 0.14);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  }
+
+  .soft3d-pill-accent:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow:
+      0 12px 24px -6px rgba(0, 255, 153, 0.26),
+      0 4px 10px -3px rgba(0, 0, 0, 0.14),
+      inset 0 4px 10px rgba(255, 255, 255, 0.38),
+      inset 0 -3px 8px rgba(0, 96, 56, 0.12);
+  }
+
+  .soft3d-pill-accent:active {
+    transform: translateY(1px);
+    box-shadow:
+      0 4px 10px -4px rgba(0, 255, 153, 0.14),
+      inset 0 3px 6px rgba(0, 88, 50, 0.20);
+  }
+
+  .soft3d-glass {
+    background: linear-gradient(145deg, rgba(44, 44, 58, 0.46), rgba(28, 28, 38, 0.38));
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: none;
+    box-shadow:
+      0 12px 28px -8px rgba(0, 0, 0, 0.18),
+      0 4px 12px -4px rgba(0, 0, 0, 0.10),
+      inset 0 3px 12px rgba(255, 255, 255, 0.07),
+      inset 0 -3px 10px rgba(0, 0, 0, 0.10);
   }
 }
 

@@ -30,12 +30,7 @@ export default function BackToTop() {
                 behavior: "smooth",
               })
             }
-            className="flex items-center justify-center
-                       w-12 h-12
-                       bg-accent text-primary
-                       rounded-full shadow-lg
-                       hover:bg-accent/90
-                       transition-all duration-200"
+            className="soft3d-pill-accent flex items-center justify-center w-12 h-12 rounded-full"
             aria-label="Back to top"
           >
             <FaArrowUp className="text-lg" />

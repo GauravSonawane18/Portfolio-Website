@@ -72,8 +72,8 @@ const CyberCursor = () => {
       {/* OUTER RING — smooth trail */}
       <motion.div
         className="fixed z-[9999] pointer-events-none
-                   w-8 h-8 rounded-full border border-accent/60
-                   shadow-[0_0_20px_rgba(0,255,153,0.6)]"
+                   w-8 h-8 rounded-full border border-accent/25 bg-accent/[0.04]
+                   shadow-[0_0_24px_rgba(0,255,153,0.35)]"
         style={{
           x: springX,
           y: springY,

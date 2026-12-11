@@ -26,13 +26,13 @@ const stats = [
 
 const Stats = () => {
   return (
-    <section className="pt-4 pb-12 xl:pt-4 xl:pb-0">
+    <section className="pt-8 pb-12 xl:pt-8 xl:pb-0">
       <div className="container mx-auto">
-        <div className="flex flex-wrap gap-6 max-w-[80vw] mx-auto xl:max-w-none">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 max-w-[85vw] mx-auto xl:max-w-none">
           {stats.map((item, index) => {
             return (
               <div
-                className="flex-1 flex gap-4 items-center justify-center xl:justify-start"
+                className="soft3d-surface rounded-2xl px-5 py-4 flex gap-4 items-center justify-center xl:justify-start transition-transform duration-300 hover:-translate-y-1"
                 key={index}
               >
                 <CountUp
@@ -40,12 +40,12 @@ const Stats = () => {
                   duration={5}
                   delay={2}
                   suffix={item.suffix ?? ""}
-                  className="text-4xl xl:text-6xl font-extrabold"
+                  className="font-digital tracking-wider tabular-nums text-4xl xl:text-5xl font-extrabold text-white drop-shadow-[0_4px_14px_rgba(0,255,153,0.2)]"
                 />
                 <p
                   className={`${
-                    item.text.length < 15 ? "max-w-[100px]" : "max-w-[150px]"
-                  } leading-snug text-white/80`}
+                    item.text.length < 15 ? "max-w-[115px]" : "max-w-[165px]"
+                  } font-digital font-medium tracking-wide leading-snug text-white/80 text-xs sm:text-sm`}
                 >
                   {item.text}
                 </p>

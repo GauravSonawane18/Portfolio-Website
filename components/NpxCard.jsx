@@ -30,26 +30,25 @@ export default function NpxCard() {
   return (
     <motion.div
       whileHover={{ scale: 1.02 }}
-      className="w-full max-w-[320px]
-                 bg-[#2f2f2f] border border-white/10
-                 rounded-xl px-4 py-2
+      className="soft3d-inset w-full max-w-[320px]
+                 rounded-2xl px-4 py-2.5
                  font-mono text-sm
                  flex items-center justify-between"
     >
       {/* Command */}
       <div className="flex items-center gap-2">
-        <span className="text-accent text-lg">$</span>
+        <span className="text-accent text-lg drop-shadow-[0_0_8px_rgba(0,255,153,0.5)]">$</span>
         <span className="text-white text-lg">{command}</span>
       </div>
 
       {/* Copy Button */}
       <button
         onClick={copyCommand}
-        className={`p-1 rounded-md transition
+        className={`soft3d-tile w-9 h-9 rounded-xl flex items-center justify-center transition
           ${
             copied
-              ? "bg-transparent text-accent text-xl"
-              : "text-accent text-xl hover:bg-white/10"
+              ? "text-accent text-lg shadow-[0_0_14px_rgba(0,255,153,0.25)]"
+              : "text-accent text-lg"
           }
         `}
         aria-label="Copy npx command"

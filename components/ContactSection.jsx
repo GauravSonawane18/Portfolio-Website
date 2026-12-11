@@ -84,16 +84,23 @@ export default function ContactSection() {
           <div className="flex flex-col xl:flex-row gap-[60px]">
             {/* INFO BLOCK */}
             <div className="flex-1 w-full flex items-start xl:justify-center order-1 xl:order-none mb-6 xl:mb-0">
-              <ul className="flex flex-col gap-6 w-full max-w-[400px] px-2">
-                <h3 className="text-xl sm:text-2xl text-accent">Contact Me</h3>
+              <ul className="flex flex-col gap-4 w-full max-w-[420px] px-2">
+                <h3 className="text-2xl sm:text-3xl font-bold text-accent mb-1">
+                  Contact Me
+                </h3>
                 {info.map((item, index) => (
-                  <li key={index} className="flex items-start gap-4">
-                    <div className="min-w-[40px] h-[40px] sm:min-w-[44px] sm:h-[44px] bg-[#27272c] text-accent rounded-md flex items-center justify-center">
+                  <li
+                    key={index}
+                    className="soft3d-surface rounded-2xl p-4 flex items-center gap-4"
+                  >
+                    <div className="soft3d-tile min-w-[46px] h-[46px] text-accent rounded-xl flex items-center justify-center">
                       <div className="text-[20px]">{item.icon}</div>
                     </div>
                     <div className="flex-1 overflow-hidden">
-                      <p className="text-white/60 text-sm">{item.title}</p>
-                      <h3 className="text-base break-words">
+                      <p className="text-white/60 text-xs uppercase tracking-wider">
+                        {item.title}
+                      </p>
+                      <h3 className="text-sm sm:text-base font-medium break-words">
                         {item.description}
                       </h3>
                     </div>
@@ -107,9 +114,9 @@ export default function ContactSection() {
               <form
                 ref={formRef}
                 onSubmit={handleSubmit}
-                className="flex flex-col gap-3 p-6 bg-[#27272c] rounded-xl"
+                className="soft3d-surface flex flex-col gap-4 p-6 sm:p-8 rounded-3xl"
               >
-                <h3 className="text-3xl text-accent">
+                <h3 className="text-3xl font-bold text-accent drop-shadow-[0_4px_12px_rgba(0,255,153,0.18)]">
                   let&apos;s work together
                 </h3>
                 <p className="text-white/60 leading-snug font-thin text-sm">
@@ -174,19 +181,25 @@ export default function ContactSection() {
                 {/* send button */}
                 <motion.button
                   type="submit"
-                  whileTap={{ scale: 0.95 }}
+                  whileTap={{ scale: 0.96 }}
                   animate={
                     status === "error" ? { x: [0, -6, 6, -6, 6, 0] } : {}
                   }
                   transition={{ duration: 0.4 }}
-                  className={`max-w-40 px-4 py-2 rounded-md font-medium transition-all 
-                    ${status === "idle" && "bg-accent text-primary"} 
+                  className={`max-w-44 px-6 py-2.5 rounded-full font-semibold transition-all 
+                    ${status === "idle" && "soft3d-pill-accent"} 
                     ${
                       status === "loading" &&
-                      "bg-accent/70 text-primary cursor-wait"
+                      "soft3d-pill-accent opacity-80 cursor-wait"
                     } 
-                    ${status === "success" && "bg-green-500 text-white"} 
-                    ${status === "error" && "bg-red-500 text-white"}
+                    ${
+                      status === "success" &&
+                      "bg-green-500 text-white shadow-[0_10px_24px_rgba(34,197,94,0.35),inset_0_1px_2px_rgba(255,255,255,0.4)]"
+                    } 
+                    ${
+                      status === "error" &&
+                      "bg-red-500 text-white shadow-[0_10px_24px_rgba(239,68,68,0.35),inset_0_1px_2px_rgba(255,255,255,0.4)]"
+                    }
                   `}
                   disabled={status === "loading" || status === "success"}
                 >
