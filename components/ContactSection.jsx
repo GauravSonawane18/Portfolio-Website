@@ -88,20 +88,51 @@ export default function ContactSection() {
                 </h3>
               </div>
 
-              <ul className="flex flex-col gap-2 sm:gap-3.5 w-full">
+              {/* Mobile: single merged tile with one-line icon + detail rows */}
+              <div className="md:hidden soft3d-surface rounded-2xl p-2.5 flex flex-col gap-1 w-full">
+                {info.map((item, index) => {
+                  const rowContent = (
+                    <>
+                      <div className="soft3d-tile w-6 h-6 text-accent rounded-md flex items-center justify-center shrink-0">
+                        <span className="text-[11px]">{item.icon}</span>
+                      </div>
+                      <span className="text-[11px] sm:text-xs font-medium text-white truncate">
+                        {item.description}
+                      </span>
+                    </>
+                  );
+
+                  return item.href ? (
+                    <a
+                      key={index}
+                      href={item.href}
+                      className="flex items-center gap-2 min-w-0 hover:text-accent transition-colors"
+                    >
+                      {rowContent}
+                    </a>
+                  ) : (
+                    <div key={index} className="flex items-center gap-2 min-w-0">
+                      {rowContent}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Tablet/Desktop: separate 3D tiles */}
+              <ul className="hidden md:flex flex-col gap-3.5 w-full">
                 {info.map((item, index) => {
                   const tileClassName =
-                    "soft3d-surface rounded-xl sm:rounded-2xl p-2.5 sm:p-4 flex items-center gap-2.5 sm:gap-4";
+                    "soft3d-surface rounded-2xl p-4 flex items-center gap-4";
                   const content = (
                     <>
-                      <div className="soft3d-tile min-w-[34px] h-[34px] sm:min-w-[46px] sm:h-[46px] text-accent rounded-lg sm:rounded-xl flex items-center justify-center shrink-0">
-                        <div className="text-xs sm:text-[18px]">{item.icon}</div>
+                      <div className="soft3d-tile min-w-[46px] h-[46px] text-accent rounded-xl flex items-center justify-center shrink-0">
+                        <div className="text-[18px]">{item.icon}</div>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-white/55 text-[10px] sm:text-[11px] uppercase tracking-wider leading-tight">
+                        <p className="text-white/55 text-[11px] uppercase tracking-wider leading-tight">
                           {item.title}
                         </p>
-                        <p className="text-[11px] sm:text-sm md:text-base font-medium text-white leading-snug break-all sm:break-words">
+                        <p className="text-sm md:text-base font-medium text-white leading-snug break-words">
                           {item.description}
                         </p>
                       </div>
