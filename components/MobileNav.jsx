@@ -1,83 +1,152 @@
 "use client";
 
-import { useState } from "react";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
-import { CiMenuFries } from "react-icons/ci";
-import Image from "next/image";
-import { scrollToSectionById } from "@/lib/scrollToSection";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Home,
+  Cpu,
+  FolderKanban,
+  User,
+  Mail,
+  Menu,
+  X,
+} from "lucide-react";
+import { handleSectionNavClick } from "@/lib/scrollToSection";
 
 const links = [
-  { name: "home", path: "/#home" },
-  { name: "skills", path: "/#skills" },
-  { name: "projects", path: "/#projects" },
-  { name: "about", path: "/#about" },
-  { name: "contact", path: "/#contact" },
+  { id: "home", name: "Home", path: "/#home", icon: Home },
+  { id: "skills", name: "Skills", path: "/#skills", icon: Cpu },
+  { id: "projects", name: "Projects", path: "/#projects", icon: FolderKanban },
+  { id: "about", name: "About", path: "/#about", icon: User },
+  { id: "contact", name: "Contact", path: "/#contact", icon: Mail },
 ];
 
-const MobileNav = () => {
+export default function MobileNav() {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
-  const handleLinkClick = (e, path) => {
-    const hashIndex = path.indexOf("#");
-    const targetId = hashIndex !== -1 ? path.slice(hashIndex + 1) : "home";
-    const isHomePage =
-      typeof window !== "undefined" && window.location.pathname === "/";
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
-    if (isHomePage) {
-      e.preventDefault();
-    }
+  useEffect(() => {
+    const updateActiveSection = () => {
+      const viewportCenter = window.scrollY + window.innerHeight * 0.45;
+      let current = "home";
 
+      for (const item of links) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (viewportCenter >= top) {
+          current = item.id;
+        }
+      }
+
+      setActiveSection(current);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    return () => window.removeEventListener("scroll", updateActiveSection);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
+
+  const handleLinkClick = (e, item) => {
+    setActiveSection(item.id);
     setOpen(false);
-
-    if (isHomePage) {
-      // Wait for the Radix Sheet close transition to release body scroll-lock.
-      setTimeout(() => scrollToSectionById(targetId), 200);
-    }
+    handleSectionNavClick(e, item.path);
   };
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger
-        className="flex justify-center items-center text-3xl"
-        aria-label="Toggle menu"
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        className="flex items-center justify-center w-9 h-9 rounded-full text-accent hover:bg-white/5 transition-colors"
       >
-        <CiMenuFries className="text-[32px] text-accent" />
-      </SheetTrigger>
+        {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+      </button>
 
-      <SheetContent className="flex flex-col justify-between">
-        {/* logo */}
-        <div className="mt-32 mb-28 flex justify-center text-center text-2xl">
-          <Link href="/#home" onClick={(e) => handleLinkClick(e, "/#home")}>
-            <Image
-              src="/assets/gs-logo.png"
-              alt="Gaurav Logo"
-              width={40}
-              height={40}
-              className="rounded-lg object-contain mx-12 py-4 md:w-[50px] md:h-[50px]"
-            />
-            <h1 className="text-4xl font-semibold">
-              Gaurav<span className="text-accent">.</span>
-            </h1>
-          </Link>
-        </div>
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
+              <>
+                {/* Subtle backdrop to separate floating panel from page content */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  onClick={() => setOpen(false)}
+                  className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[2px] xl:hidden"
+                />
 
-        {/* nav */}
-        <nav className="flex flex-col justify-center items-center pb-16 gap-8">
-          {links.map((link, index) => (
-            <Link
-              href={link.path}
-              key={index}
-              onClick={(e) => handleLinkClick(e, link.path)}
-              className={`text-xl capitalize hover:text-accent transition-all`}
-            >
-              {link.name}
-            </Link>
-          ))}
-        </nav>
-      </SheetContent>
-    </Sheet>
+                {/* Floating sidebar panel */}
+                <motion.nav
+                  aria-label="Mobile navigation"
+                  initial={{ opacity: 0, y: -10, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -10, scale: 0.96 }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
+                  className="fixed top-20 right-4 z-50 w-[232px] xl:hidden bg-[#1c1c22]/90 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_18px_45px_rgba(0,0,0,0.65)] p-2.5"
+                >
+                  <ul className="flex flex-col gap-1">
+                    {links.map((item) => {
+                      const Icon = item.icon;
+                      const isActive = activeSection === item.id;
+
+                      return (
+                        <li key={item.id}>
+                          <Link
+                            href={item.path}
+                            onClick={(e) => handleLinkClick(e, item)}
+                            className={`relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors duration-200 ${
+                              isActive
+                                ? "text-accent"
+                                : "text-white/75 hover:text-white hover:bg-white/5"
+                            }`}
+                          >
+                            {isActive && (
+                              <motion.span
+                                layoutId="mobileSidebarActivePill"
+                                transition={{
+                                  type: "spring",
+                                  stiffness: 380,
+                                  damping: 30,
+                                }}
+                                className="absolute inset-0 rounded-xl bg-accent/15 border border-accent/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                              />
+                            )}
+                            <Icon className="relative z-10 w-[18px] h-[18px] shrink-0" />
+                            <span className="relative z-10">{item.name}</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </motion.nav>
+              </>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
+    </>
   );
-};
-
-export default MobileNav;
+}
