@@ -8,7 +8,7 @@ const socials = [
     icon: <FaLinkedinIn />,
     path: "https://www.linkedin.com/in/gaurav-sonawane-sg",
   },
-  { icon: <FaTwitter />, path: "https://x.com/CoderGaurav" },
+  { icon: <FaTwitter />, path: "https://x.com/GauravShares" },
 ];
 
 const Social = ({ containerStyles, iconStyles }) => {
