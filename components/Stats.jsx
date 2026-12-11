@@ -4,19 +4,22 @@ import CountUp from "react-countup";
 
 const stats = [
   {
-    num: 2,
-    text: "Years of experience",
-  },
-  {
-    num: 7,
-    text: "Projects completed",
-  },
-  {
-    num: 14,
-    text: "Technologies mastered",
-  },
-  {
     num: 3,
+    text: "Years of experience",
+    suffix: "+",
+  },
+  {
+    num: 10,
+    text: "Projects completed",
+    suffix: "+",
+  },
+  {
+    num: 20,
+    text: "Technologies mastered",
+    suffix: "+",
+  },
+  {
+    num: 5,
     text: "Projects Deployed",
   },
 ];
@@ -36,6 +39,7 @@ const Stats = () => {
                   end={item.num}
                   duration={5}
                   delay={2}
+                  suffix={item.suffix ?? ""}
                   className="text-4xl xl:text-6xl font-extrabold"
                 />
                 <p
