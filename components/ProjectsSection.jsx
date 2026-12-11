@@ -18,62 +18,65 @@ import WorkSliderBtns from "@/components/WorkSliderBtns";
 const projects = [
   {
     num: "01",
-    category: "Machine Learning, Web Application Developement",
-    title: "CineScout - Movie Recommender Engine",
-    description: "Built high-performance AI-powered movie recommendation engine using Python, Streamlit, Scikit-learn, and TF-IDF Vectorization. The system delivers accurate content-based recommendations through dynamic cosine similarity on movie metadata while leveraging an optimized sparse-vector architecture for improved scalability and memory efficiency. Integrated TMDB APIs for live trending movies and metadata, and designed a modern OTT-inspired responsive user interface.",
+    category: "Generative AI, RAG System, Backend Engineering",
+    title: "Auditable AI Recruitment Assistant",
+    description:
+      "An evidence-grounded hiring assistant that evaluates resumes against job descriptions using a RAG pipeline to generate citation-backed explanations instead of opaque rankings. Includes a self-auditing LLM verification layer with confidence scoring and bias-aware guardrails to block ethically unsafe hiring decisions.",
     stack: [
+      { name: "LLMs" },
+      { name: "RAG" },
+      { name: "ChromaDB" },
+      { name: "FastAPI" },
       { name: "Python" },
-      { name: "Machine Learning" },
-      { name: "Streamlit" },
-      { name: "TF-IDF" },
-      { name: "Sci-Kit Learn" },
-      { name: "Pandas" },
-      { name: "NLP" },
-      { name: "TMDB API" }
+      { name: "Guardrails" },
+      { name: "Vector Search" },
     ],
-    image: "/assets/work/thumb01.png",
-    live: "https://cinescout.streamlit.app",
-    github: "https://github.com/GauravSonawane18/CineScout-Movie-Recommendation-Engine.git",
+    image: "/assets/work/thumb03.png",
+    live: "",
+    github:
+      "https://github.com/GauravSonawane18/Auditable-AI-Recruitment-Assistant",
   },
 
   {
     num: "02",
-    category: "Artificial Intelligence, Mobile Application Developement",
+    category: "Generative AI, Real-Time Chat, Mobile App",
     title: "AI-Powered Medical Assistant",
-    description: "Built an intelligent healthcare platform that leverages Generative AI to analyze patient symptoms, provide preliminary medical guidance, prioritize high-risk cases, and assist healthcare professionals with real-time decision support. Designed a responsive full-stack application featuring AI-powered conversations, patient management, medical history tracking, and automated symptom triage to improve clinical workflow and patient engagement.",
+    description:
+      "A real-time patient consultation mobile app powered by OpenAI and WebSockets for live conversational interaction. Features a human-in-the-loop doctor review workflow to escalate high-risk queries, backed by PostgreSQL and secured with JWT authentication and role-based access control.",
     stack: [
-      { name: "Python" },
-      { name: "GenerativeAI" },
-      { name: "LLM" },
-      { name: "OpenAI" },
+      { name: "OpenAI API" },
       { name: "FastAPI" },
-      { name: "RESTful API" },
-      { name: "ReactNative" },
+      { name: "React Native" },
       { name: "PostgreSQL" },
+      { name: "WebSockets" },
+      { name: "REST APIs" },
+      { name: "JWT" },
     ],
     image: "/assets/work/thumb02.png",
-    live: " ",
-    github: "https://github.com/GauravSonawane18/AI-Powered-Medical-Assistant.git",
+    live: "",
+    github:
+      "https://github.com/GauravSonawane18/AI-Powered-Medical-Assistant",
   },
 
   {
     num: "03",
-    category: "Blockchain, Full-Stack Development, Cybersecurity",
-    title: "Blockchain-Based Online Voting System",
-    description: "Developed a secure, decentralized online voting platform using Ethereum, Solidity, Spring Boot, React, and PostgreSQL. The system ensures transparent and tamper-proof elections through smart contracts, MetaMask authentication, JWT-based security, OTP verification, and one-vote-per-user enforcement. Integrated AI-powered fraud detection and real-time election analytics to enhance voting integrity, security, and scalability.",
+    category: "Machine Learning, Content-Based Filtering, Data Science",
+    title: "CineScout - Movie Recommendation Engine",
+    description:
+      "A content-based movie discovery app that combines genre, cast, and keyword metadata to rank similar titles using cosine similarity. Deployed as a responsive, interactive web interface for quick movie exploration.",
     stack: [
-      { name: "Java" },
-      { name: "SpringBoot" },
-      { name: "Blockchain" },
-      { name: "React" },
-      { name: "PostgreSQL" },
-      { name: "JWT Authentication" },
-      { name: "Web3j" },
-      { name: "Ethereum" },
+      { name: "Python" },
+      { name: "Scikit-Learn" },
+      { name: "Streamlit" },
+      { name: "Pandas" },
+      { name: "Cosine Similarity" },
+      { name: "Machine Learning" },
+      { name: "TMDB API" },
     ],
-    image: "/assets/work/thumb03.png",
-    live: " ",
-    github: "https://github.com/GauravSonawane18/Blockchain-based-Online-Voting-System.git",
+    image: "/assets/work/thumb01.png",
+    live: "https://cinescout.streamlit.app",
+    github:
+      "https://github.com/GauravSonawane18/Movie-Recommendation-Engine",
   },
 ];
 
@@ -131,7 +134,7 @@ export default function ProjectsSection() {
         ))}
       </div>
 
-      <div className="xl:sticky xl:top-28 container mx-auto flex flex-col xl:flex-row gap-10 xl:gap-16 items-center">
+      <div className="xl:sticky xl:top-28 container mx-auto flex flex-col xl:flex-row gap-6 xl:gap-8 items-center">
         {/* LEFT — PRODUCT INFO */}
         <div className="w-full xl:w-1/2">
           <AnimatePresence mode="wait">
@@ -151,7 +154,7 @@ export default function ProjectsSection() {
                 {projects[activeIndex]?.title}
               </h2>
 
-              <p className="text-white/60 max-w-[520px]">
+              <p className="text-white/60">
                 {projects[activeIndex]?.description}
               </p>
 

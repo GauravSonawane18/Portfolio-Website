@@ -57,7 +57,7 @@ const skillCategories = [
 const skills = {
   title: "My Skills",
   description:
-    "Technologies, AI/LLM workflows, and engineering tools I build scalable software and intelligent systems with.",
+    "Skills forged through curiosity, real-world builds, and continuous iteration along my engineering journey.",
   skillList: [
     // Programming Languages
     { icon: <FaPython />, name: "Python", category: "languages" },
@@ -254,13 +254,13 @@ export default function SkillsSection() {
             {/* Heading */}
             <div className="flex flex-col gap-[20px] text-center xl:text-left">
               <h3 className="text-4xl font-bold">{skills.title}</h3>
-              <p className="max-w-[1000px] text-white/60 mx-auto xl:mx-0">
+              <p className="w-full text-white/60">
                 {skills.description}
               </p>
             </div>
 
             {/* Category filter tabs */}
-            <Tabs defaultValue="all" className="flex flex-col gap-[30px]">
+            <Tabs defaultValue="all" className="flex flex-col gap-6">
               <TabsList className="flex flex-wrap justify-center xl:justify-start gap-2 bg-transparent p-0">
                 {skillCategories.map((category) => (
                   <TabsTrigger
@@ -272,6 +272,8 @@ export default function SkillsSection() {
                   </TabsTrigger>
                 ))}
               </TabsList>
+
+              <div className="w-full h-[1px] bg-white/10" />
 
               {skillCategories.map((category) => {
                 const filteredSkills =
