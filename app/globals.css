@@ -68,9 +68,9 @@
 @layer components {
   /* 3D Soft Realism Material System (Airy, Light Shadows, Borderless) */
   .soft3d-surface {
-    background: linear-gradient(145deg, rgba(48, 48, 62, 0.45), rgba(32, 32, 44, 0.36));
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: linear-gradient(145deg, rgba(42, 42, 54, 0.72), rgba(26, 26, 36, 0.64));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: none;
     box-shadow:
       0 10px 24px -10px rgba(0, 0, 0, 0.14),
@@ -80,7 +80,7 @@
   }
 
   .soft3d-tile {
-    background: linear-gradient(145deg, rgba(50, 50, 64, 0.46), rgba(34, 34, 46, 0.38));
+    background: linear-gradient(145deg, rgba(46, 46, 58, 0.68), rgba(28, 28, 38, 0.58));
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: none;
@@ -94,7 +94,7 @@
 
   .soft3d-tile:hover {
     transform: translateY(-2px);
-    background: linear-gradient(145deg, rgba(58, 58, 74, 0.58), rgba(38, 38, 52, 0.50));
+    background: linear-gradient(145deg, rgba(54, 54, 68, 0.78), rgba(34, 34, 46, 0.70));
     box-shadow:
       0 10px 22px -6px rgba(0, 0, 0, 0.18),
       0 0 18px -4px rgba(0, 255, 153, 0.14),
