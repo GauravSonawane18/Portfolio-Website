@@ -5,7 +5,6 @@ import "./globals.css";
 import Header from "../components/Header";
 import PageTransition from "@/components/PageTransition";
 import StairTransition from "@/components/BlurFadeTransition";
-import BackToTop from "@/components/BackToTop";
 import CyberCursor from "@/components/CyberCursor";
 import CyberBackground from "@/components/CyberBackground";
 
@@ -40,7 +39,6 @@ export default function RootLayout({ children }) {
         <CyberCursor />
         <Header/ >
         <StairTransition/ >
-        <BackToTop />
         <PageTransition>{ children }</PageTransition>
       </body>
     </html>

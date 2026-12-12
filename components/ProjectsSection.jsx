@@ -167,9 +167,9 @@ export default function ProjectsSection() {
   }, [stepSlide]);
 
   return (
-    <section id="projects" className="relative pt-4 pb-24 overflow-x-clip">
+    <section id="projects" className="relative py-6 xl:pt-4 xl:pb-24 overflow-x-clip">
       {/* Header + Carousel Controls */}
-      <div className="container mx-auto relative flex flex-col xl:flex-row items-center justify-center gap-3 mt-4 mb-2 md:mb-6">
+      <div className="container mx-auto relative flex flex-col xl:flex-row items-center justify-center gap-3 mt-4 mb-3 md:mb-4">
         <h3 className="text-3xl sm:text-4xl font-bold text-center xl:text-left xl:absolute xl:left-[72px]">
           Projects
         </h3>
@@ -179,9 +179,9 @@ export default function ProjectsSection() {
           type="button"
           onClick={() => stepSlide(-1)}
           aria-label="Previous project"
-          className="soft3d-tile w-10 h-10 rounded-full flex items-center justify-center text-white/75 hover:text-accent"
+          className="soft3d-tile w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/75 hover:text-accent"
         >
-          <PiCaretLeftBold className="text-lg" />
+          <PiCaretLeftBold className="text-xs sm:text-sm" />
         </button>
 
         {projects.map((project, index) => (
@@ -190,7 +190,7 @@ export default function ProjectsSection() {
             key={project.num}
             onClick={() => goToSlide(index)}
             className={`
-              px-5 py-2 rounded-full text-lg font-medium transition-all
+              px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all
               ${
                 activeIndex === index
                   ? "soft3d-pill-accent font-bold"
@@ -206,17 +206,17 @@ export default function ProjectsSection() {
           type="button"
           onClick={() => stepSlide(1)}
           aria-label="Next project"
-          className="soft3d-tile w-10 h-10 rounded-full flex items-center justify-center text-white/75 hover:text-accent"
+          className="soft3d-tile w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/75 hover:text-accent"
         >
-          <PiCaretRightBold className="text-lg" />
+          <PiCaretRightBold className="text-xs sm:text-sm" />
         </button>
         </div>
       </div>
 
       {/* 3D Horizontal Card Carousel Stage */}
-      <div className="container mx-auto pt-1 pb-4 md:py-4">
+      <div className="container mx-auto pt-0 pb-4 md:pt-2 md:pb-4">
         <div
-          className="grid grid-cols-1 items-start justify-items-center md:place-items-center max-w-[1060px] mx-auto"
+          className="grid grid-cols-1 items-start justify-items-center max-w-[1060px] mx-auto"
           style={{ perspective: "1400px" }}
         >
           {projects.map((project, index) => {

@@ -1,16 +1,30 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "./ui/button";
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
+import MobileBottomNav from "./MobileBottomNav";
 import { motion } from "framer-motion";
 import { useMagnetic } from "@/hooks/useMagnetic";
 import { handleSectionNavClick } from "@/lib/scrollToSection";
 
 const Header = () => {
   const magnetic = useMagnetic();
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolledPastHero(window.scrollY > 20);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
+    <>
     <motion.header
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -19,7 +33,7 @@ const Header = () => {
     >
       {/* DYNAMIC ISLAND */}
       <div
-        className="
+        className={`
           soft3d-glass
           rounded-full
           flex items-center justify-between
@@ -27,7 +41,13 @@ const Header = () => {
           mx-auto
           py-2 px-4 sm:px-6 md:px-10
           gap-3 sm:gap-4
-        "
+          max-xl:transition-all max-xl:duration-300 max-xl:ease-out
+          ${
+            scrolledPastHero
+              ? "max-xl:-translate-y-24 max-xl:opacity-0 max-xl:pointer-events-none"
+              : "max-xl:translate-y-0 max-xl:opacity-100"
+          }
+        `}
       >
         {/* Logo */}
         <Link
@@ -72,6 +92,8 @@ const Header = () => {
         </div>
       </div>
     </motion.header>
+    <MobileBottomNav visible={scrolledPastHero} />
+    </>
   );
 };
 

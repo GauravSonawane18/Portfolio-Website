@@ -91,9 +91,11 @@ function AboutTabPanel({ tab, compact = false }) {
   if (tab === "about") {
     return (
       <div className="flex flex-col text-left">
-        <h3 className={`text-3xl sm:text-4xl font-bold ${compact ? "" : "py-0 text-center xl:text-left"}`}>
-          {about.title}
-        </h3>
+        {!compact && (
+          <h3 className="text-3xl sm:text-4xl font-bold py-0 text-center xl:text-left">
+            {about.title}
+          </h3>
+        )}
 
         <div className="overflow-visible">
           <div
@@ -159,9 +161,11 @@ function AboutTabPanel({ tab, compact = false }) {
     return (
       <div className={`flex flex-col ${compact ? "gap-4 text-left" : "gap-[30px] text-center xl:text-left"}`}>
         <div>
+        {!compact && (
           <h3 className="text-3xl sm:text-4xl font-bold">
             {experience.title}
           </h3>
+        )}
           <p className={`text-white/60 text-xs sm:text-base leading-relaxed mt-1.5 ${compact ? "" : "max-w-[600px] mx-auto xl:mx-0 mt-4"}`}>
             {experience.description}
           </p>
@@ -208,9 +212,11 @@ function AboutTabPanel({ tab, compact = false }) {
     return (
       <div className={`flex flex-col ${compact ? "gap-4 text-left" : "gap-[30px] text-center xl:text-left"}`}>
         <div>
+        {!compact && (
           <h3 className="text-3xl sm:text-4xl font-bold">
             {education.title}
           </h3>
+        )}
           <p className={`text-white/60 text-xs sm:text-base leading-relaxed mt-1.5 ${compact ? "" : "max-w-[600px] mx-auto xl:mx-0 mt-4"}`}>
             {education.description}
           </p>
@@ -255,9 +261,11 @@ function AboutTabPanel({ tab, compact = false }) {
 
   return (
     <div className={`flex flex-col ${compact ? "gap-4 text-left" : "gap-6 text-center xl:text-left"}`}>
-      <h3 className="text-3xl sm:text-4xl font-bold">
-        Interests
-      </h3>
+      {!compact && (
+        <h3 className="text-3xl sm:text-4xl font-bold">
+          Interests
+        </h3>
+      )}
 
       <ul
         className={`grid grid-cols-1 gap-3 text-white/80 ${
@@ -289,7 +297,7 @@ export default function AboutSection() {
   };
 
   return (
-    <section id="about" className="py-16">
+    <section id="about" className="py-6 xl:py-16">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{
@@ -301,11 +309,20 @@ export default function AboutSection() {
         <div className="container mx-auto">
           {/* Mobile Glassy Sidebar Layout */}
           <div className="xl:hidden">
+            <h3 className="text-3xl sm:text-4xl font-bold text-center mb-3">
+              {activeTab === "about"
+                ? about.title
+                : activeTab === "experience"
+                ? experience.title
+                : activeTab === "education"
+                ? education.title
+                : "Interests"}
+            </h3>
             <div className="relative flex items-stretch rounded-3xl bg-[#181822]/85 backdrop-blur-xl shadow-[0_14px_34px_-8px_rgba(0,0,0,0.28),inset_0_2px_10px_rgba(255,255,255,0.06)] p-1.5 overflow-hidden min-h-[430px]">
               {/* Left Compact Glassy Icon Rail */}
               <aside
                 aria-label="About section navigation"
-                className="w-[54px] shrink-0 flex flex-col items-center justify-between py-3 relative z-10"
+                className="w-[54px] shrink-0 flex flex-col items-center justify-start py-3 relative z-10"
               >
                 <button
                   type="button"

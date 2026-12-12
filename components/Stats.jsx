@@ -26,7 +26,7 @@ const stats = [
 
 const Stats = () => {
   return (
-    <section className="pt-4 pb-8 sm:pt-8 sm:pb-12 xl:pt-8 xl:pb-0">
+    <section className="pt-4 pb-6 sm:pt-8 sm:pb-12 xl:pt-8 xl:pb-0">
       <div className="container mx-auto">
         {/* Mobile: Single tile with horizontally running stats */}
         <div className="sm:hidden max-w-[90vw] mx-auto soft3d-surface rounded-2xl py-2 overflow-hidden">

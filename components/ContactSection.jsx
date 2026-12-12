@@ -76,7 +76,7 @@ export default function ContactSection() {
         className="w-full flex-1 py-3 sm:py-8"
       >
         <div className="container mx-auto">
-          <div className="flex flex-col xl:flex-row gap-5 sm:gap-8 xl:gap-12 items-stretch xl:items-center">
+          <div className="flex flex-col xl:flex-row gap-1.5 sm:gap-8 xl:gap-12 items-stretch xl:items-center">
             {/* INFO BLOCK */}
             <div className="w-full xl:w-[42%] flex flex-col justify-center">
               <div className="mb-3 sm:mb-5 text-center xl:text-left">
@@ -159,13 +159,10 @@ export default function ContactSection() {
 
             {/* FORM BLOCK */}
             <div className="w-full xl:w-[58%]">
-              <span className="xl:hidden text-accent text-[11px] sm:text-xs uppercase tracking-[0.22em] font-medium block text-center mb-2.5">
-                Get In Touch
-              </span>
               <form
                 ref={formRef}
                 onSubmit={handleSubmit}
-                className="soft3d-surface flex flex-col gap-3 sm:gap-4 p-4 sm:p-8 rounded-2xl sm:rounded-3xl"
+                className="soft3d-surface flex flex-col gap-1 sm:gap-4 p-4 sm:p-8 rounded-2xl sm:rounded-3xl"
               >
                 <div className="space-y-1.5 text-center sm:text-left">
                   <h3 className="text-2xl sm:text-3xl font-bold text-accent drop-shadow-[0_4px_12px_rgba(0,255,153,0.18)]">
@@ -180,7 +177,10 @@ export default function ContactSection() {
                 </div>
 
                 {/* inputs */}
-                <div className="grid grid-cols-2 gap-2.5 md:gap-3">
+                <span className="xl:hidden text-accent text-[11px] sm:text-xs uppercase tracking-[0.22em] font-medium block text-center">
+                  Get In Touch
+                </span>
+                <div className="grid grid-cols-2 gap-1 md:gap-3">
                   <Input
                     type="text"
                     placeholder="First name"
@@ -211,7 +211,7 @@ export default function ContactSection() {
 
                 {/* textarea */}
                 <Textarea
-                  className="min-h-[76px] md:min-h-[120px] resize-none"
+                  className="min-h-[56px] md:min-h-[120px] resize-none"
                   placeholder="Type your message here."
                   name="message"
                   disabled={isLocked}
