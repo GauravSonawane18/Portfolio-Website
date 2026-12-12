@@ -1,6 +1,26 @@
+@import url("https://fonts.cdnfonts.com/css/ds-digital");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.font-ds-digital {
+  font-family: "DS-Digital", var(--font-orbitron), monospace;
+  font-weight: 700;
+}
+
+@keyframes stats-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-stats-marquee {
+  animation: stats-marquee 18s linear infinite;
+}
 
 
 @layer base {

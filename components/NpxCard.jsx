@@ -30,8 +30,8 @@ export default function NpxCard() {
   return (
     <motion.div
       whileHover={{ scale: 1.02 }}
-      className="soft3d-inset w-full max-w-[320px]
-                 rounded-2xl px-4 py-2.5
+      className="soft3d-inset w-full max-w-[260px] sm:max-w-[320px]
+                 rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2.5
                  font-mono text-sm
                  flex items-center justify-between"
     >
@@ -44,7 +44,7 @@ export default function NpxCard() {
       {/* Copy Button */}
       <button
         onClick={copyCommand}
-        className={`soft3d-tile w-9 h-9 rounded-xl flex items-center justify-center transition
+        className={`soft3d-tile w-7 h-7 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center transition
           ${
             copied
               ? "text-accent text-lg shadow-[0_0_14px_rgba(0,255,153,0.25)]"

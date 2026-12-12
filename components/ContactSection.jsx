@@ -83,7 +83,7 @@ export default function ContactSection() {
                 <span className="hidden xl:block text-accent text-[11px] sm:text-xs uppercase tracking-[0.22em] font-medium mb-1">
                   Get In Touch
                 </span>
-                <h3 className="text-2xl sm:text-4xl font-bold text-white">
+                <h3 className="text-3xl sm:text-4xl font-bold text-white">
                   Contact <span className="text-accent">Me</span>
                 </h3>
               </div>
@@ -171,7 +171,7 @@ export default function ContactSection() {
                   <h3 className="text-2xl sm:text-3xl font-bold text-accent drop-shadow-[0_4px_12px_rgba(0,255,153,0.18)]">
                     Let&apos;s work together
                   </h3>
-                  <p className="text-white/65 leading-relaxed text-xs sm:text-sm">
+                  <p className="text-white/65 text-xs sm:text-base leading-relaxed">
                     Feel free to reach out for collaborations, freelance
                     opportunities, internships, or full-time roles. Whether it’s
                     a project, idea, or just a question—I’d love to connect and

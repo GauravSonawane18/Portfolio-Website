@@ -91,7 +91,7 @@ function AboutTabPanel({ tab, compact = false }) {
   if (tab === "about") {
     return (
       <div className="flex flex-col text-left">
-        <h3 className={compact ? "text-2xl font-bold" : "text-4xl font-bold py-0 text-center xl:text-left"}>
+        <h3 className={`text-3xl sm:text-4xl font-bold ${compact ? "" : "py-0 text-center xl:text-left"}`}>
           {about.title}
         </h3>
 
@@ -103,7 +103,7 @@ function AboutTabPanel({ tab, compact = false }) {
                 : "soft3d-surface p-5 my-5 w-full"
             }`}
           >
-            <p className={`text-white/80 leading-relaxed ${compact ? "text-xs sm:text-sm" : ""}`}>
+            <p className="text-white/80 text-xs sm:text-base leading-relaxed">
               {about.description}
             </p>
           </div>
@@ -159,10 +159,10 @@ function AboutTabPanel({ tab, compact = false }) {
     return (
       <div className={`flex flex-col ${compact ? "gap-4 text-left" : "gap-[30px] text-center xl:text-left"}`}>
         <div>
-          <h3 className={compact ? "text-2xl font-bold" : "text-4xl font-bold"}>
+          <h3 className="text-3xl sm:text-4xl font-bold">
             {experience.title}
           </h3>
-          <p className={`text-white/60 mt-1.5 ${compact ? "text-xs sm:text-sm" : "max-w-[600px] mx-auto xl:mx-0 mt-4"}`}>
+          <p className={`text-white/60 text-xs sm:text-base leading-relaxed mt-1.5 ${compact ? "" : "max-w-[600px] mx-auto xl:mx-0 mt-4"}`}>
             {experience.description}
           </p>
         </div>
@@ -208,10 +208,10 @@ function AboutTabPanel({ tab, compact = false }) {
     return (
       <div className={`flex flex-col ${compact ? "gap-4 text-left" : "gap-[30px] text-center xl:text-left"}`}>
         <div>
-          <h3 className={compact ? "text-2xl font-bold" : "text-4xl font-bold"}>
+          <h3 className="text-3xl sm:text-4xl font-bold">
             {education.title}
           </h3>
-          <p className={`text-white/60 mt-1.5 ${compact ? "text-xs sm:text-sm" : "max-w-[600px] mx-auto xl:mx-0 mt-4"}`}>
+          <p className={`text-white/60 text-xs sm:text-base leading-relaxed mt-1.5 ${compact ? "" : "max-w-[600px] mx-auto xl:mx-0 mt-4"}`}>
             {education.description}
           </p>
         </div>
@@ -255,7 +255,7 @@ function AboutTabPanel({ tab, compact = false }) {
 
   return (
     <div className={`flex flex-col ${compact ? "gap-4 text-left" : "gap-6 text-center xl:text-left"}`}>
-      <h3 className={compact ? "text-2xl font-bold" : "text-4xl font-bold"}>
+      <h3 className="text-3xl sm:text-4xl font-bold">
         Interests
       </h3>
 

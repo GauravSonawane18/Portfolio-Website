@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   FaJava,
   FaPython,
@@ -35,7 +35,6 @@ import {
   BrainCircuit,
 } from "lucide-react";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Tooltip,
   TooltipContent,
@@ -45,13 +44,42 @@ import {
 import { motion } from "framer-motion";
 
 const skillCategories = [
-  { id: "all", label: "All" },
-  { id: "languages", label: "Programming Languages" },
-  { id: "ai", label: "AI & LLMs" },
-  { id: "frameworks", label: "Frameworks & Libraries" },
-  { id: "databases", label: "Databases" },
-  { id: "tools", label: "Tools & Platforms" },
-  { id: "core", label: "Core Competencies" },
+  {
+    id: "languages",
+    label: "Programming Languages",
+    spanClass: "xl:col-span-4",
+    gridClass: "grid-cols-3",
+  },
+  {
+    id: "ai",
+    label: "AI & LLMs",
+    spanClass: "xl:col-span-8",
+    gridClass: "grid-cols-4",
+  },
+  {
+    id: "frameworks",
+    label: "Frameworks & Libraries",
+    spanClass: "xl:col-span-8",
+    gridClass: "grid-cols-4",
+  },
+  {
+    id: "databases",
+    label: "Databases",
+    spanClass: "xl:col-span-4",
+    gridClass: "grid-cols-3",
+  },
+  {
+    id: "tools",
+    label: "Tools & Platforms",
+    spanClass: "xl:col-span-6",
+    gridClass: "grid-cols-4",
+  },
+  {
+    id: "core",
+    label: "Core Competencies",
+    spanClass: "xl:col-span-6",
+    gridClass: "grid-cols-3",
+  },
 ];
 
 const skills = {
@@ -84,7 +112,7 @@ const skills = {
       category: "ai",
     },
     {
-      icon: <Workflow className="w-9 h-9" />,
+      icon: <Workflow className="w-[1em] h-[1em]" />,
       name: "RAG Pipelines",
       tooltip: "Retrieval-Augmented Generation Pipelines",
       category: "ai",
@@ -96,13 +124,13 @@ const skills = {
       category: "ai",
     },
     {
-      icon: <Sparkles className="w-9 h-9" />,
+      icon: <Sparkles className="w-[1em] h-[1em]" />,
       name: "Prompt Engineering",
       category: "ai",
     },
     { icon: <SiLangchain />, name: "LangChain", category: "ai" },
     {
-      icon: <Plug className="w-9 h-9" />,
+      icon: <Plug className="w-[1em] h-[1em]" />,
       name: "MCP",
       tooltip: "Model Context Protocol (MCP)",
       category: "ai",
@@ -115,19 +143,19 @@ const skills = {
     { icon: <SiNumpy />, name: "NumPy", category: "frameworks" },
     { icon: <SiScikitlearn />, name: "Scikit-Learn", category: "frameworks" },
     { icon: <SiStreamlit />, name: "Streamlit", category: "frameworks" },
+    { icon: <SiTailwindcss/>, name: "TailwindCSS", category: "frameworks"},
     {
       icon: <SiReact />,
       name: "React / RN",
       tooltip: "React & React Native",
       category: "frameworks",
     },
-    { icon: <SiTailwindcss />, name: "TailwindCSS", category: "frameworks" },
 
     // Databases & Storage
     { icon: <SiPostgresql />, name: "PostgreSQL", category: "databases" },
     { icon: <SiMysql />, name: "MySQL", category: "databases" },
     {
-      icon: <Database className="w-9 h-9" />,
+      icon: <Database className="w-[1em] h-[1em]" />,
       name: "ChromaDB",
       tooltip: "ChromaDB (Vector Index)",
       category: "databases",
@@ -141,13 +169,13 @@ const skills = {
 
     // Core Competencies
     {
-      icon: <Binary className="w-9 h-9" />,
+      icon: <Binary className="w-[1em] h-[1em]" />,
       name: "DSA",
       tooltip: "Data Structures & Algorithms",
       category: "core",
     },
     {
-      icon: <BrainCircuit className="w-9 h-9" />,
+      icon: <BrainCircuit className="w-[1em] h-[1em]" />,
       name: "Problem Solving",
       tooltip: "Analytical Problem-Solving",
       category: "core",
@@ -165,6 +193,8 @@ export default function SkillsSection() {
   const [visibleSkill, setVisibleSkill] = useState(null);
   const [timeoutId, setTimeoutId] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [activeCardId, setActiveCardId] = useState(skillCategories[0].id);
+  const cardRefs = useRef({});
 
   // Detect mobile vs desktop (Tailwind sm breakpoint = 640px)
   useEffect(() => {
@@ -173,6 +203,35 @@ export default function SkillsSection() {
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
+
+  // Highlight whichever category card is currently upfront in the mobile viewport
+  useEffect(() => {
+    if (!isMobile) return;
+
+    const updateUpfrontCard = () => {
+      const viewportCenter = window.innerHeight * 0.5;
+      let closestId = skillCategories[0].id;
+      let minDistance = Infinity;
+
+      for (const category of skillCategories) {
+        const el = cardRefs.current[category.id];
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        const cardCenter = rect.top + rect.height / 2;
+        const dist = Math.abs(cardCenter - viewportCenter);
+        if (dist < minDistance) {
+          minDistance = dist;
+          closestId = category.id;
+        }
+      }
+
+      setActiveCardId(closestId);
+    };
+
+    updateUpfrontCard();
+    window.addEventListener("scroll", updateUpfrontCard, { passive: true });
+    return () => window.removeEventListener("scroll", updateUpfrontCard);
+  }, [isMobile]);
 
   const handleIconClick = (key) => {
     if (!isMobile) return; // Only act in mobile mode
@@ -183,14 +242,8 @@ export default function SkillsSection() {
     setTimeoutId(id);
   };
 
-  const renderSkillsGrid = (list, isCompact = false) => (
-    <ul
-      className={
-        isCompact
-          ? "grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 xl:gap-3"
-          : "grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 xl:gap-5"
-      }
-    >
+  const renderSkillsGrid = (list, gridClass) => (
+    <ul className={`grid gap-1.5 sm:gap-2.5 ${gridClass}`}>
       {list.map((skill) => {
         const isActive = isMobile && visibleSkill === skill.name;
         return (
@@ -199,14 +252,10 @@ export default function SkillsSection() {
               <Tooltip>
                 <TooltipTrigger
                   onClick={() => handleIconClick(skill.name)}
-                  className={`soft3d-tile group w-full rounded-2xl flex flex-col items-center justify-center text-center cursor-pointer ${
-                    isCompact
-                      ? "h-[90px] px-2 py-1.5 gap-1"
-                      : "h-[112px] px-3 gap-2"
-                  }`}
+                  className="soft3d-tile group w-full h-[58px] sm:h-[78px] px-1.5 py-1 rounded-xl sm:rounded-2xl flex flex-col items-center justify-center gap-1 text-center cursor-pointer"
                 >
                   <div
-                    className={`text-4xl transition-colors duration-300 ${
+                    className={`text-[22px] sm:text-3xl transition-colors duration-300 ${
                       isMobile
                         ? isActive
                           ? "text-accent"
@@ -217,7 +266,7 @@ export default function SkillsSection() {
                     {skill.icon}
                   </div>
                   <p
-                    className={`text-xs sm:text-sm font-medium leading-tight transition-colors duration-300 ${
+                    className={`text-[9px] sm:text-xs font-medium leading-tight transition-colors duration-300 ${
                       isMobile
                         ? isActive
                           ? "text-accent"
@@ -243,57 +292,70 @@ export default function SkillsSection() {
   );
 
   return (
-    <section id="skills" className="py-16">
+    <section id="skills" className="py-4 sm:py-6">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, transition: { delay: 0.3, duration: 0.4 } }}
-        className="w-full pt-4 pb-16"
+        className="w-full"
       >
         <div className="container mx-auto">
-          <div className="flex flex-col gap-[30px]">
+          <div className="flex flex-col gap-4 sm:gap-5">
             {/* Heading */}
-            <div className="flex flex-col gap-[20px] text-center xl:text-left">
-              <h3 className="text-4xl font-bold">{skills.title}</h3>
-              <p className="w-full text-white/60">
+            <div className="flex flex-col gap-2 text-center xl:text-left">
+              <h3 className="text-3xl sm:text-4xl font-bold">{skills.title}</h3>
+              <p className="w-full text-white/60 text-xs sm:text-base leading-relaxed">
                 {skills.description}
               </p>
             </div>
 
-            {/* Category filter tabs */}
-            <Tabs defaultValue="all" className="flex flex-col gap-6">
-              <TabsList className="flex flex-wrap justify-center xl:justify-start gap-2 bg-transparent p-0">
-                {skillCategories.map((category) => (
-                  <TabsTrigger
-                    key={category.id}
-                    value={category.id}
-                    className="w-auto px-4 py-2 text-sm"
-                  >
-                    {category.label}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-
-              <div className="w-full h-[1px] bg-white/10" />
-
+            {/* Category-wise Skills Bento Grid */}
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-3 sm:gap-4">
               {skillCategories.map((category) => {
-                const filteredSkills =
-                  category.id === "all"
-                    ? skills.skillList
-                    : skills.skillList.filter(
-                        (skill) => skill.category === category.id
-                      );
+                const categorySkills = skills.skillList.filter(
+                  (skill) => skill.category === category.id
+                );
+                const isUpfront = isMobile && activeCardId === category.id;
 
                 return (
-                  <TabsContent
+                  <motion.div
                     key={category.id}
-                    value={category.id}
-                    className="w-full min-h-0"
+                    ref={(el) => {
+                      cardRefs.current[category.id] = el;
+                    }}
+                    animate={
+                      isMobile
+                        ? {
+                            scale: isUpfront ? 1.03 : 0.98,
+                            y: isUpfront ? -4 : 0,
+                          }
+                        : { scale: 1, y: 0 }
+                    }
+                    transition={{
+                      duration: 0.5,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className={`soft3d-surface relative rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 flex flex-col gap-2 transition-shadow duration-500 ease-out ${
+                      isUpfront
+                        ? "z-10 shadow-[0_16px_32px_-8px_rgba(0,0,0,0.28),0_0_24px_-4px_rgba(0,255,153,0.24),inset_0_3px_14px_rgba(255,255,255,0.1)]"
+                        : ""
+                    } ${category.spanClass}`}
                   >
-                    {renderSkillsGrid(filteredSkills, category.id === "all")}
-                  </TabsContent>
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-sm sm:text-base font-semibold text-accent tracking-wide">
+                        {category.label}
+                      </h4>
+                      <span className="soft3d-inset px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-medium text-white/65">
+                        {categorySkills.length}
+                      </span>
+                    </div>
+
+                    <div className="w-full h-[1px] bg-white/10" />
+
+                    {renderSkillsGrid(categorySkills, category.gridClass)}
+                  </motion.div>
                 );
               })}
-            </Tabs>
+            </div>
           </div>
         </div>
       </motion.div>

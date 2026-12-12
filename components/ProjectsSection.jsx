@@ -168,8 +168,13 @@ export default function ProjectsSection() {
 
   return (
     <section id="projects" className="relative pt-4 pb-24 overflow-x-clip">
-      {/* Carousel Controls */}
-      <div className="flex justify-center items-center gap-3 sm:gap-5 mt-4 mb-2 md:mb-6 flex-wrap px-4">
+      {/* Header + Carousel Controls */}
+      <div className="container mx-auto relative flex flex-col xl:flex-row items-center justify-center gap-3 mt-4 mb-2 md:mb-6">
+        <h3 className="text-3xl sm:text-4xl font-bold text-center xl:text-left xl:absolute xl:left-[72px]">
+          Projects
+        </h3>
+
+        <div className="flex justify-center items-center gap-3 sm:gap-5 flex-wrap">
         <button
           type="button"
           onClick={() => stepSlide(-1)}
@@ -205,6 +210,7 @@ export default function ProjectsSection() {
         >
           <PiCaretRightBold className="text-lg" />
         </button>
+        </div>
       </div>
 
       {/* 3D Horizontal Card Carousel Stage */}
@@ -274,7 +280,7 @@ export default function ProjectsSection() {
                     </h2>
 
                     {/* Desktop/tablet: always show full description */}
-                    <p className="hidden md:block text-white/65 text-sm sm:text-base leading-relaxed">
+                    <p className="hidden md:block text-white/65 text-xs sm:text-base leading-relaxed">
                       {project.description}
                     </p>
 
@@ -292,7 +298,7 @@ export default function ProjectsSection() {
                             }}
                             className="overflow-hidden"
                           >
-                            <p className="text-white/65 text-sm leading-relaxed pt-1">
+                            <p className="text-white/65 text-xs sm:text-base leading-relaxed pt-1">
                               {project.description}
                             </p>
                           </motion.div>

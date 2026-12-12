@@ -27,7 +27,7 @@ const Home = () => {
           mouseX.set(e.clientX - window.innerWidth / 2);
           mouseY.set(e.clientY - window.innerHeight / 2);
         }}
-        className="min-h-screen items-center pt-28 relative"
+        className="min-h-screen items-center pt-[84px] sm:pt-28 relative"
       >
         <div className="container mx-auto h-full">
           <div className="flex flex-col xl:flex-row items-center justify-between xl:pt-0 xl:pb-8">
@@ -68,15 +68,15 @@ const Home = () => {
                   Gaurav Sonawane
                 </motion.span>
               </motion.h1>
-              <span className="text-base sm:text-lg text-white/60 block mb-1">
+              <span className="text-base sm:text-lg text-white/60 block mb-0 sm:mb-1 leading-snug">
                 Tech Tamer
               </span>
-              <span className="text-base sm:text-lg text-white/60 block mb-1">
+              <span className="text-base sm:text-lg text-white/60 block mb-4 sm:mb-1 leading-snug">
                 Converts air into code
               </span>{" "}
-              <br />
+              <br className="hidden sm:block" />
               {/* Button and Socials */}
-              <div className="flex flex-col xl:flex-row items-center gap-8">
+              <div className="flex flex-col xl:flex-row items-center gap-4 sm:gap-8">
                 <a
                   href="./assets/Gaurav Resume.pdf"
                   target="_blank"
@@ -85,20 +85,20 @@ const Home = () => {
                   <Button
                     variant="outline"
                     size="lg"
-                    className="uppercase flex items-center gap-2"
+                    className="uppercase flex items-center gap-2 max-sm:h-9 max-sm:px-4"
                   >
                     <span>Download CV</span>
                     <FiDownload className="text-xl" />
                   </Button>
                 </a>
-                <div className="mb-8 xl:mb-0">
+                <div className="hidden sm:block sm:mb-8 xl:mb-0">
                   <Social
                     containerStyles="flex gap-5"
-                    iconStyles="soft3d-tile w-12 h-12 rounded-full flex justify-center items-center text-accent text-base hover:soft3d-pill-accent hover:text-primary"
+                    iconStyles="soft3d-tile w-9 h-9 sm:w-12 sm:h-12 rounded-full flex justify-center items-center text-accent text-base hover:soft3d-pill-accent hover:text-primary"
                   />
                 </div>
               </div>
-              <div className="lg:pt-6 md:pt-4 sm:pt-2">
+              <div className="mt-[7px] sm:mt-0 lg:pt-6 md:pt-4 sm:pt-2">
                 <NpxCard />
               </div>  
             </div>

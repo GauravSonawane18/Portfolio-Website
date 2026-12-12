@@ -26,9 +26,31 @@ const stats = [
 
 const Stats = () => {
   return (
-    <section className="pt-8 pb-12 xl:pt-8 xl:pb-0">
+    <section className="pt-4 pb-8 sm:pt-8 sm:pb-12 xl:pt-8 xl:pb-0">
       <div className="container mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 max-w-[85vw] mx-auto xl:max-w-none">
+        {/* Mobile: Single tile with horizontally running stats */}
+        <div className="sm:hidden max-w-[90vw] mx-auto soft3d-surface rounded-2xl py-2 overflow-hidden">
+          <div className="flex w-max animate-stats-marquee items-center">
+            {[...stats, ...stats].map((item, index) => (
+              <div
+                key={index}
+                className="flex items-center gap-2.5 px-5 shrink-0"
+              >
+                <span className="font-ds-digital tracking-wider tabular-nums text-3xl leading-none text-white drop-shadow-[0_4px_14px_rgba(0,255,153,0.2)]">
+                  {item.num}
+                  {item.suffix ?? ""}
+                </span>
+                <span className="font-ds-digital tracking-wide text-white/80 text-lg leading-none whitespace-nowrap">
+                  {item.text}
+                </span>
+                <span className="ml-3 w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Tablet & Desktop: 4-tile grid */}
+        <div className="hidden sm:grid sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 max-w-[85vw] mx-auto xl:max-w-none">
           {stats.map((item, index) => {
             return (
               <div
@@ -40,12 +62,12 @@ const Stats = () => {
                   duration={5}
                   delay={2}
                   suffix={item.suffix ?? ""}
-                  className="font-digital tracking-wider tabular-nums text-4xl xl:text-5xl font-extrabold text-white drop-shadow-[0_4px_14px_rgba(0,255,153,0.2)]"
+                  className="font-ds-digital tracking-wider tabular-nums text-4xl xl:text-5xl text-white drop-shadow-[0_4px_14px_rgba(0,255,153,0.2)]"
                 />
                 <p
                   className={`${
                     item.text.length < 15 ? "max-w-[115px]" : "max-w-[165px]"
-                  } font-digital font-medium tracking-wide leading-snug text-white/80 text-xs sm:text-sm`}
+                  } font-ds-digital tracking-wide leading-snug text-white/80 text-base sm:text-lg`}
                 >
                   {item.text}
                 </p>
