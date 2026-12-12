@@ -49,7 +49,7 @@ export default function MobileBottomNav({ visible }) {
 
   return (
     <div
-      className={`fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[min(92vw,370px)] xl:hidden transition-all duration-300 ease-out ${
+      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 w-[min(92vw,370px)] xl:hidden transition-all duration-300 ease-out ${
         visible
           ? "translate-y-0 opacity-100 pointer-events-auto"
           : "translate-y-24 opacity-0 pointer-events-none"

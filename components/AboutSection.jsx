@@ -10,7 +10,6 @@ import {
   ChevronRight,
   ChevronLeft,
 } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 // Experience
 const experience = {
@@ -307,9 +306,9 @@ export default function AboutSection() {
         className="w-full py-10 xl:py-16"
       >
         <div className="container mx-auto">
-          {/* Mobile Glassy Sidebar Layout */}
-          <div className="xl:hidden">
-            <h3 className="text-3xl sm:text-4xl font-bold text-center mb-3">
+          {/* Glassy Sidebar Layout (all screen sizes) */}
+          <div className="max-w-5xl mx-auto">
+            <h3 className="text-3xl sm:text-4xl font-bold text-center mb-3 md:mb-5">
               {activeTab === "about"
                 ? about.title
                 : activeTab === "experience"
@@ -318,7 +317,7 @@ export default function AboutSection() {
                 ? education.title
                 : "Interests"}
             </h3>
-            <div className="relative flex items-stretch rounded-3xl bg-[#181822]/85 backdrop-blur-xl shadow-[0_14px_34px_-8px_rgba(0,0,0,0.28),inset_0_2px_10px_rgba(255,255,255,0.06)] p-1.5 overflow-hidden min-h-[430px]">
+            <div className="relative flex items-stretch rounded-3xl bg-[#181822]/85 backdrop-blur-xl shadow-[0_14px_34px_-8px_rgba(0,0,0,0.28),inset_0_2px_10px_rgba(255,255,255,0.06)] p-1.5 md:p-3 overflow-hidden min-h-[430px] md:min-h-[470px]">
               {/* Left Compact Glassy Icon Rail */}
               <aside
                 aria-label="About section navigation"
@@ -426,7 +425,7 @@ export default function AboutSection() {
                       animate={{ x: 0, opacity: 1 }}
                       exit={{ x: "-100%", opacity: 0.6 }}
                       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-y-2 left-2 w-1/2 z-30 soft3d-glass rounded-2xl p-2.5 flex flex-col justify-between"
+                      className="absolute inset-y-2 left-2 w-1/2 max-w-[260px] z-30 soft3d-glass rounded-2xl p-2.5 flex flex-col justify-between"
                     >
                       <div className="space-y-8">
                         {/* Sidebar Header */}
@@ -484,29 +483,6 @@ export default function AboutSection() {
               </AnimatePresence>
             </div>
           </div>
-
-          {/* Desktop Tabs Layout */}
-          <Tabs
-            value={activeTab}
-            onValueChange={setActiveTab}
-            className="hidden xl:flex flex-row gap-[60px]"
-          >
-            <TabsList className="flex flex-col w-full lg:w-1/2 max-w-[380px] mx-0 gap-4">
-              {navTabs.map((item) => (
-                <TabsTrigger key={item.id} value={item.id}>
-                  {item.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-
-            <div className="w-full">
-              {navTabs.map((item) => (
-                <TabsContent key={item.id} value={item.id} className="w-full">
-                  <AboutTabPanel tab={item.id} />
-                </TabsContent>
-              ))}
-            </div>
-          </Tabs>
         </div>
       </motion.div>
     </section>

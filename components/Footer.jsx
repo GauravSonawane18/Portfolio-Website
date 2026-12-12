@@ -20,7 +20,7 @@ export default function Footer() {
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeInOut" }}
-      className="w-full py-5 mt-8 bg-[#1a1a22]/35 backdrop-blur-xl shadow-[0_-10px_24px_rgba(0,0,0,0.10),inset_0_3px_12px_rgba(255,255,255,0.035)]"
+      className="w-full pt-5 pb-[calc(6rem+env(safe-area-inset-bottom))] xl:py-5 mt-8 bg-[#1a1a22]/35 backdrop-blur-xl shadow-[0_-10px_24px_rgba(0,0,0,0.10),inset_0_3px_12px_rgba(255,255,255,0.035)]"
     >
       <div className="container mx-auto px-2">
         {/* Bottom Row: Legal + Copyright */}

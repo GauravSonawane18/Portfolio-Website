@@ -29,7 +29,7 @@ const Header = () => {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed z-50 top-4 -translate-x-1/2 w-full px-4"
+      className="fixed z-50 top-[max(1rem,env(safe-area-inset-top))] -translate-x-1/2 w-full px-4"
     >
       {/* DYNAMIC ISLAND */}
       <div

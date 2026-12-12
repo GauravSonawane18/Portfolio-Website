@@ -29,6 +29,7 @@
   } */
   html {
     scroll-behavior: smooth;        /* smooth scrolling for #links */
+    overflow-x: clip;
   }
   body {
     @apply font-primary bg-primary text-white leading-loose;
@@ -38,7 +39,7 @@
       radial-gradient(circle at 85% 32%, rgba(92, 130, 255, 0.05), transparent 42%),
       radial-gradient(circle at 50% 85%, rgba(0, 255, 153, 0.05), transparent 45%);
     background-attachment: fixed;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   section {
     position: relative;
@@ -265,3 +266,19 @@
     --chart-5: 340 75% 55%;
   }
 } */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-stats-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

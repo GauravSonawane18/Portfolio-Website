@@ -148,6 +148,9 @@ export default function ProjectsSection() {
   );
 
   const handleMouseMove = (e) => {
+    if (typeof window !== "undefined" && !window.matchMedia("(pointer: fine)").matches) {
+      return;
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;

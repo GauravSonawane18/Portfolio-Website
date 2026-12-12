@@ -24,13 +24,15 @@ const Home = () => {
       <section
         id="home"
         onMouseMove={(e) => {
-          mouseX.set(e.clientX - window.innerWidth / 2);
-          mouseY.set(e.clientY - window.innerHeight / 2);
+          if (window.matchMedia("(pointer: fine)").matches) {
+            mouseX.set(e.clientX - window.innerWidth / 2);
+            mouseY.set(e.clientY - window.innerHeight / 2);
+          }
         }}
-        className="min-h-screen items-center pt-[84px] sm:pt-28 relative"
+        className="min-h-dvh items-center pt-[84px] sm:pt-24 relative"
       >
         <div className="container mx-auto h-full">
-          <div className="flex flex-col xl:flex-row items-center justify-between xl:pt-0 xl:pb-8">
+          <div className="flex flex-col xl:flex-row items-center justify-between xl:pt-0 xl:pb-4">
             {/* text */}
             <div className="text-center xl:text-left order-2 xl:order-none px-4">
               <span className="soft3d-tile inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm text-accent font-medium mb-4">

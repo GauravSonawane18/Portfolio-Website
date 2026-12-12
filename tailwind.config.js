@@ -9,7 +9,12 @@ module.exports = {
   	theme: {
 		container: {
 			center: true,
-			padding: "15px",
+			padding: {
+				DEFAULT: "1rem",
+				sm: "1.5rem",
+				md: "2.5rem",
+				lg: "3rem",
+			},
 		},
 
 		screens: {

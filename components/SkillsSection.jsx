@@ -334,7 +334,7 @@ export default function SkillsSection() {
                       duration: 0.5,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className={`soft3d-surface relative rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 flex flex-col gap-2 transition-shadow duration-500 ease-out ${
+                    className={`soft3d-surface relative rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 flex flex-col gap-1.5 transition-shadow duration-500 ease-out ${
                       isUpfront
                         ? "z-10 shadow-[0_16px_32px_-8px_rgba(0,0,0,0.28),0_0_24px_-4px_rgba(0,255,153,0.24),inset_0_3px_14px_rgba(255,255,255,0.1)]"
                         : ""
