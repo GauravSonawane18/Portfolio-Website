@@ -10,6 +10,7 @@ import {
   ChevronRight,
   ChevronLeft,
 } from "lucide-react";
+import { title } from "framer-motion/client";
 
 // Experience
 const experience = {
@@ -18,14 +19,24 @@ const experience = {
   description: "My experience in the industry",
   items: [
     {
+      company: "Cloudnyx Pvt. Ltd.",
+      position: "AI/ML Engineer Intern",
+      duration: "Aug 2026 - Oct 2026",
+    },
+    {
       company: "WebKorps Services",
-      position: "Java Development Intern",
-      duration: "May 2024 - Jul 2024",
+      position: "Python Developer Intern",
+      duration: "Mar 2026 - Jul 2026",
+    },
+    {
+      company: "Online Platforms",
+      position: "Freelancer",
+      duration: "Jan 2025 - Jul 2025",
     },
     {
       company: "Techno Solutions",
-      position: "Python Development Intern",
-      duration: "Jan 2024 - Mar 2024",
+      position: "Java Developer Intern",
+      duration: "Feb 2024 - Jun 2024",
     },
   ],
 };
@@ -33,8 +44,11 @@ const experience = {
 // About data
 const about = {
   title: "About me",
-  description: [
-    "I’m a curious and driven individual who believes that the best ideas come from a mix of creativity, collaboration, and constant learning. With a strong foundation in problem-solving and attention to detail, I enjoy turning challenges into opportunities for growth. I value teamwork, clear communication, and bringing positive energy to every project I work on. Whether I'm building, designing, or brainstorming, I approach every task with passion, persistence, and a mindset focused on delivering real impact.",
+  description: "Insights about me",
+  content: [
+    "By day, I immerse myself in the world of artificial intelligence, architecting end-to-end LLM applications, semantic vector search pipelines, and secure, high-performance FastAPI backends. Working with tools like Python, LangChain, and ChromaDB, I love taking complex data challenges and turning them into reliable, intelligent systems.",
+    "Away from the terminal, I trade lines of code for the open road. As a true petrolhead and explorer at heart, I find my peace in the throttle of an early-morning motorcycle ride or the quiet rhythm of a late-night long drive. Whether chasing winding mountain passes or unwinding along coastal highways, catching a sunset over peaks and beaches is my favorite way to recharge.",
+    "At my core, I am driven by continuous growth and human connection. I’m constantly working to sharpen my communication skills, cultivate genuine relationships, and learn German—all stepping stones toward my bigger dream of traveling the world. Above all, I strive to stay grounded, remain adaptable to whatever life throws my way, and be the kind of person who is always ready to lend a hand to the people around me.",
   ],
   items: [
     {
@@ -55,26 +69,32 @@ const education = {
   description: "My Educational Background",
   items: [
     {
-      institution: "Pimpri Chinchwad University",
+      institution: "Pimpri Chinchwad University, Pune",
       degree: "Master of Computer Applications",
       duration: "Aug 2024 - Jun 2026",
+      cgpa: "7.42",
     },
     {
-      institution: "MGM University, Sambhajinagar",
+      institution: "MGM University, Chh. Sambhajinagar",
       degree: "Bachelor of Science (IT)",
       duration: "Aug 2021 - Jun 2024",
+      cgpa: "7.29",
     },
   ],
 };
 
-const interests = [
-  "Exploring emerging technologies in AI & Web Development",
-  "Building side projects to learn new tools",
-  "Solving logical & algorithmic challenges",
-  "Learning system design & scalable architectures",
-  "Swimming – discipline, Stability endurance",
-  "Badminton & Table Tennis – agility and strategic thinking",
-];
+const interests = {
+  title: "Interests",
+  description: "Current Interests and Hobbies",
+  items: [
+    "Exploring emerging technologies in Artificial Intelligence and tech world",
+    "Building side projects and Prototypes to learn new skills and tools",
+    "Solving analytical, logical & algorithmic challenges",
+    "Learning system design, scalable architectures, & secure production",
+    "Swimming – Discipline, Stability, Endurance, and Physical fitness",
+    "Badminton & Table Tennis – Agility, Stamina, and Strategic thinking",
+  ],
+};
 
 const navTabs = [
   { id: "about", label: "About", icon: User },
@@ -87,6 +107,8 @@ const COMPACT_TILE_STYLE =
   "bg-gradient-to-br from-[#363648] to-[#232331] shadow-[0_10px_22px_-6px_rgba(0,0,0,0.28),inset_0_2px_8px_rgba(255,255,255,0.09),inset_0_-3px_8px_rgba(0,0,0,0.18)]";
 
 function AboutTabPanel({ tab, compact = false }) {
+  const [bioExpanded, setBioExpanded] = useState(false);
+
   if (tab === "about") {
     return (
       <div className="flex flex-col text-left">
@@ -95,6 +117,11 @@ function AboutTabPanel({ tab, compact = false }) {
             {about.title}
           </h3>
         )}
+        <p
+          className={`text-white/60 text-xs sm:text-base leading-relaxed mt-1.5 ml-2 ${compact ? "" : "max-w-[600px] mx-auto xl:mx-0 mt-4"}`}
+        >
+          {about.description}
+        </p>
 
         <div className="overflow-visible">
           <div
@@ -104,9 +131,25 @@ function AboutTabPanel({ tab, compact = false }) {
                 : "soft3d-surface p-5 my-5 w-full"
             }`}
           >
-            <p className="text-white/80 text-xs sm:text-base leading-relaxed">
-              {about.description}
-            </p>
+            <div className="space-y-3">
+              {about.content.map((paragraph, idx) => (
+                <p
+                  key={idx}
+                  className={`text-white/80 text-xs sm:text-base leading-relaxed ${
+                    idx > 0 && !bioExpanded ? "hidden md:block" : ""
+                  }`}
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setBioExpanded((prev) => !prev)}
+              className="md:hidden mt-2 text-accent text-xs font-medium hover:underline focus:outline-none"
+            >
+              {bioExpanded ? "Read less" : "Read more..."}
+            </button>
           </div>
 
           <ul
@@ -158,20 +201,26 @@ function AboutTabPanel({ tab, compact = false }) {
 
   if (tab === "experience") {
     return (
-      <div className={`flex flex-col ${compact ? "gap-4 text-left" : "gap-[30px] text-center xl:text-left"}`}>
+      <div
+        className={`flex flex-col ${compact ? "gap-4 text-left" : "gap-[30px] text-center xl:text-left"}`}
+      >
         <div>
-        {!compact && (
-          <h3 className="text-3xl sm:text-4xl font-bold">
-            {experience.title}
-          </h3>
-        )}
-          <p className={`text-white/60 text-xs sm:text-base leading-relaxed mt-1.5 ${compact ? "" : "max-w-[600px] mx-auto xl:mx-0 mt-4"}`}>
+          {!compact && (
+            <h3 className="text-3xl sm:text-4xl font-bold">
+              {experience.title}
+            </h3>
+          )}
+          <p
+            className={`text-white/60 text-xs sm:text-base leading-relaxed mt-1.5 ml-2 ${compact ? "" : "max-w-[600px] mx-auto xl:mx-0 mt-4"}`}
+          >
             {experience.description}
           </p>
         </div>
 
         <div className="overflow-visible">
-          <ul className={`grid grid-cols-1 ${compact ? "gap-3.5" : "lg:grid-cols-2 gap-[30px]"}`}>
+          <ul
+            className={`grid grid-cols-1 ${compact ? "gap-3.5" : "lg:grid-cols-2 gap-[30px]"}`}
+          >
             {experience.items.map((item, index) => (
               <li
                 key={index}
@@ -181,9 +230,16 @@ function AboutTabPanel({ tab, compact = false }) {
                     : "soft3d-tile h-[184px] py-6 px-8 items-center lg:items-start"
                 }`}
               >
-                <span className="text-accent text-xs sm:text-sm font-medium">
-                  {item.duration}
-                </span>
+                <div className="flex items-center justify-between w-full gap-2 flex-wrap">
+                  <span className="text-accent text-xs sm:text-sm font-medium">
+                    {item.duration}
+                  </span>
+                  {item.cgpa && (
+                    <span className="soft3d-inset px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-medium text-accent">
+                      CGPA: {item.cgpa}
+                    </span>
+                  )}
+                </div>
                 <h3
                   className={
                     compact
@@ -195,7 +251,9 @@ function AboutTabPanel({ tab, compact = false }) {
                 </h3>
                 <div className="flex items-center gap-2.5">
                   <span className="w-[6px] h-[6px] rounded-full bg-accent shadow-[0_0_8px_rgba(0,255,153,0.8)]" />
-                  <p className={`text-white/65 ${compact ? "text-xs sm:text-sm" : ""}`}>
+                  <p
+                    className={`text-white/65 ${compact ? "text-xs sm:text-sm" : ""}`}
+                  >
                     {item.company}
                   </p>
                 </div>
@@ -209,20 +267,26 @@ function AboutTabPanel({ tab, compact = false }) {
 
   if (tab === "education") {
     return (
-      <div className={`flex flex-col ${compact ? "gap-4 text-left" : "gap-[30px] text-center xl:text-left"}`}>
+      <div
+        className={`flex flex-col ${compact ? "gap-4 text-left" : "gap-[30px] text-center xl:text-left"}`}
+      >
         <div>
-        {!compact && (
-          <h3 className="text-3xl sm:text-4xl font-bold">
-            {education.title}
-          </h3>
-        )}
-          <p className={`text-white/60 text-xs sm:text-base leading-relaxed mt-1.5 ${compact ? "" : "max-w-[600px] mx-auto xl:mx-0 mt-4"}`}>
+          {!compact && (
+            <h3 className="text-3xl sm:text-4xl font-bold">
+              {education.title}
+            </h3>
+          )}
+          <p
+            className={`text-white/60 text-xs sm:text-base leading-relaxed mt-1.5 ml-2 ${compact ? "" : "max-w-[600px] mx-auto xl:mx-0 mt-4"}`}
+          >
             {education.description}
           </p>
         </div>
 
         <div className="overflow-visible">
-          <ul className={`grid grid-cols-1 ${compact ? "gap-3.5" : "lg:grid-cols-2 gap-[30px]"}`}>
+          <ul
+            className={`grid grid-cols-1 ${compact ? "gap-3.5" : "lg:grid-cols-2 gap-[30px]"}`}
+          >
             {education.items.map((item, index) => (
               <li
                 key={index}
@@ -244,9 +308,16 @@ function AboutTabPanel({ tab, compact = false }) {
                 >
                   {item.degree}
                 </h3>
+                {item.cgpa && (
+                  <span className="text-accent/90 text-xs sm:text-sm font-medium">
+                    CGPA: {item.cgpa}
+                  </span>
+                )}
                 <div className="flex items-center gap-2.5">
                   <span className="w-[6px] h-[6px] rounded-full bg-accent shadow-[0_0_8px_rgba(0,255,153,0.8)]" />
-                  <p className={`text-white/65 ${compact ? "text-xs sm:text-sm" : ""}`}>
+                  <p
+                    className={`text-white/65 ${compact ? "text-xs sm:text-sm" : ""}`}
+                  >
                     {item.institution}
                   </p>
                 </div>
@@ -259,19 +330,26 @@ function AboutTabPanel({ tab, compact = false }) {
   }
 
   return (
-    <div className={`flex flex-col ${compact ? "gap-4 text-left" : "gap-6 text-center xl:text-left"}`}>
+    <div
+      className={`flex flex-col ${compact ? "gap-4 text-left" : "gap-6 text-center xl:text-left"}`}
+    >
       {!compact && (
-        <h3 className="text-3xl sm:text-4xl font-bold">
-          Interests
-        </h3>
+        <h3 className="text-3xl sm:text-4xl font-bold">{interests.title}</h3>
       )}
+      <p
+        className={`text-white/60 text-xs sm:text-base leading-relaxed mt-1.5 ml-2 ${compact ? "" : "max-w-[600px] mx-auto xl:mx-0 mt-4"}`}
+      >
+        {interests.description}
+      </p>
 
       <ul
         className={`grid grid-cols-1 gap-3 text-white/80 ${
-          compact ? "text-xs sm:text-sm" : "sm:grid-cols-2 gap-4 max-w-[760px] mx-auto xl:mx-0"
+          compact
+            ? "text-xs sm:text-sm"
+            : "sm:grid-cols-2 gap-4 max-w-[760px] mx-auto xl:mx-0"
         }`}
       >
-        {interests.map((interest, idx) => (
+        {interests.items.map((interest, idx) => (
           <li
             key={idx}
             className={`rounded-2xl ${
@@ -312,16 +390,18 @@ export default function AboutSection() {
               {activeTab === "about"
                 ? about.title
                 : activeTab === "experience"
-                ? experience.title
-                : activeTab === "education"
-                ? education.title
-                : "Interests"}
+                  ? experience.title
+                  : activeTab === "education"
+                    ? education.title
+                    : "Interests"}
             </h3>
             <div className="relative flex items-stretch rounded-3xl bg-[#181822]/85 backdrop-blur-xl shadow-[0_14px_34px_-8px_rgba(0,0,0,0.28),inset_0_2px_10px_rgba(255,255,255,0.06)] p-1.5 md:p-3 overflow-hidden min-h-[430px] md:min-h-[470px]">
               {/* Left Compact Glassy Icon Rail */}
               <aside
                 aria-label="About section navigation"
-                className="w-[54px] shrink-0 flex flex-col items-center justify-start py-3 relative z-10"
+                className={`w-[54px] shrink-0 flex flex-col items-center justify-start py-3 relative z-10 transition-opacity duration-200 ${
+                  sidebarOpen ? "opacity-0 pointer-events-none" : "opacity-100"
+                }`}
               >
                 <button
                   type="button"
@@ -392,7 +472,11 @@ export default function AboutSection() {
               </aside>
 
               {/* Right Content Pane — seamlessly joined with the active tab */}
-              <div className="flex-1 min-w-0 rounded-2xl bg-[#282836] p-2.5 sm:p-3.5">
+              <div
+                className={`flex-1 min-w-0 rounded-2xl bg-[#282836] p-2.5 sm:p-3.5 transition-[margin] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  sidebarOpen ? "md:ml-[218px]" : "md:ml-0"
+                }`}
+              >
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeTab}
@@ -416,7 +500,7 @@ export default function AboutSection() {
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.2 }}
                       onClick={() => setSidebarOpen(false)}
-                      className="absolute inset-0 z-20 bg-black/35 backdrop-blur-[2px]"
+                      className="md:hidden absolute inset-0 z-20 bg-black/35 backdrop-blur-[2px]"
                     />
 
                     <motion.aside

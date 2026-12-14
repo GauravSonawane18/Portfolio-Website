@@ -14,13 +14,16 @@ import SkillsSection from "@/components/SkillsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
+import { SectionFocusProvider, SectionFocus } from "@/components/SectionFocus";
 
 const Home = () => {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   return (
+    <SectionFocusProvider>
     <main className="h-full">
       {/* Main Home Section */}
+      <SectionFocus id="home">
       <section
         id="home"
         onMouseMove={(e) => {
@@ -117,13 +120,23 @@ const Home = () => {
         </div>
         <Stats />
       </section>
+      </SectionFocus>
 
       {/* OTHER SECTIONS */}
-      <SkillsSection />
-      <ProjectsSection />
-      <AboutSection />
-      <ContactSection />
+      <SectionFocus id="skills">
+        <SkillsSection />
+      </SectionFocus>
+      <SectionFocus id="projects">
+        <ProjectsSection />
+      </SectionFocus>
+      <SectionFocus id="about">
+        <AboutSection />
+      </SectionFocus>
+      <SectionFocus id="contact">
+        <ContactSection />
+      </SectionFocus>
     </main>
+    </SectionFocusProvider>
   );
 };
 
