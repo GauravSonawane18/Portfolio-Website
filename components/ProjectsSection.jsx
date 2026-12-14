@@ -170,7 +170,7 @@ export default function ProjectsSection() {
   }, [stepSlide]);
 
   return (
-    <section id="projects" className="relative py-6 xl:pt-4 xl:pb-24 overflow-x-clip">
+    <section id="projects" className="relative py-6 md:py-10 xl:py-14 overflow-x-clip">
       {/* Header + Carousel Controls */}
       <div className="container mx-auto relative flex flex-col xl:flex-row items-center justify-center gap-3 mt-4 mb-3 md:mb-4">
         <h3 className="text-3xl sm:text-4xl font-bold text-center xl:text-left xl:absolute xl:left-[72px]">

@@ -18,8 +18,8 @@ const info = [
   {
     icon: <FaPhoneAlt />,
     title: "Phone",
-    description: "(+91) 7447728645",
-    href: "tel:+917447728645",
+    description: "(+91) 7447728655",
+    href: "tel:+917447728655",
   },
   {
     icon: <FaEnvelope />,
@@ -67,7 +67,7 @@ export default function ContactSection() {
   const isLocked = status === "loading" || status === "success";
 
   return (
-    <section id="contact" className="pt-6 sm:pt-14 pb-0 flex flex-col">
+    <section id="contact" className="pt-6 md:pt-10 xl:pt-14 pb-0 flex flex-col">
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -80,16 +80,13 @@ export default function ContactSection() {
             {/* INFO BLOCK */}
             <div className="w-full xl:w-[42%] flex flex-col justify-center">
               <div className="mb-3 sm:mb-5 text-center xl:text-left">
-                <span className="hidden xl:block text-accent text-[11px] sm:text-xs uppercase tracking-[0.22em] font-medium mb-1">
-                  Get In Touch
-                </span>
                 <h3 className="text-3xl sm:text-4xl font-bold text-white">
                   Contact <span className="text-accent">Me</span>
                 </h3>
               </div>
 
               {/* Mobile: single merged tile with one-line icon + detail rows */}
-              <div className="md:hidden soft3d-surface rounded-2xl p-2.5 flex flex-col gap-1 w-full">
+              <div className="md:hidden soft3d-surface rounded-2xl py-2.5 pr-2.5 pl-6 flex flex-col gap-1 w-full">
                 {info.map((item, index) => {
                   const rowContent = (
                     <>
@@ -177,7 +174,7 @@ export default function ContactSection() {
                 </div>
 
                 {/* inputs */}
-                <span className="xl:hidden text-accent text-[11px] sm:text-xs uppercase tracking-[0.22em] font-medium block text-center">
+                <span className="text-accent text-[11px] sm:text-xs uppercase tracking-[0.22em] font-medium block text-center sm:text-left">
                   Get In Touch
                 </span>
                 <div className="grid grid-cols-2 gap-1 md:gap-3">

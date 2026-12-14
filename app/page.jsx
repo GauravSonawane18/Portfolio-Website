@@ -32,7 +32,7 @@ const Home = () => {
             mouseY.set(e.clientY - window.innerHeight / 2);
           }
         }}
-        className="min-h-dvh items-center pt-[84px] sm:pt-24 relative"
+        className="min-h-dvh items-center pt-[84px] sm:pt-24 xl:pt-36 relative"
       >
         <div className="container mx-auto h-full">
           <div className="flex flex-col xl:flex-row items-center justify-between xl:pt-0 xl:pb-4">

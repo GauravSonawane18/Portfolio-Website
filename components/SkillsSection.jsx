@@ -292,7 +292,7 @@ export default function SkillsSection() {
   );
 
   return (
-    <section id="skills" className="py-6">
+    <section id="skills" className="py-6 md:py-10 xl:py-14">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, transition: { delay: 0.3, duration: 0.4 } }}

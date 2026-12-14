@@ -219,7 +219,7 @@ function AboutTabPanel({ tab, compact = false }) {
 
         <div className="overflow-visible">
           <ul
-            className={`grid grid-cols-1 ${compact ? "gap-3.5" : "lg:grid-cols-2 gap-[30px]"}`}
+            className={`grid grid-cols-1 ${compact ? "md:grid-cols-2 gap-3.5" : "lg:grid-cols-2 gap-[30px]"}`}
           >
             {experience.items.map((item, index) => (
               <li
@@ -374,7 +374,7 @@ export default function AboutSection() {
   };
 
   return (
-    <section id="about" className="py-6 xl:py-16">
+    <section id="about" className="py-6 md:py-10 xl:py-14">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{
